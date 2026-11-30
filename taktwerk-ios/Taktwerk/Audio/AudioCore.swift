@@ -104,6 +104,12 @@ final class AudioCore: @unchecked Sendable {
 
     func setParams(_ p: Params) { lock.withLock { params = p } }
 
+    /// Ausgabe über Bluetooth oder AirPlay: dort kommen 150 ms und mehr Verzögerung dazu, die keine App ausgleichen kann
+    static var wirelessOutput: Bool {
+        let wireless: Set<AVAudioSession.Port> = [.bluetoothA2DP, .bluetoothLE, .bluetoothHFP, .airPlay]
+        return AVAudioSession.sharedInstance().currentRoute.outputs.contains { wireless.contains($0.portType) }
+    }
+
     // MARK: Uhr
 
     /// Zeit des nächsten zu rechnenden Samples (wie AudioContext.currentTime)

@@ -2,10 +2,19 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- Weiterspielen, wenn das iPad gesperrt wird oder man kurz die App wechselt -->
+	<!-- Weiterspielen, wenn das iPad gesperrt wird oder man kurz die App wechselt; auch nötig für die eigene MIDI-Quelle -->
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
+	</array>
+	<!-- MIDI Machine: Bluetooth-MIDI und MIDI über WLAN -->
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Die MIDI Machine bietet das iPad per Bluetooth als MIDI-Controller für deinen Mac an.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Die MIDI Machine sucht Macs im WLAN und schickt ihnen MIDI-Noten, zum Beispiel an Logic Pro.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_apple-midi._udp</string>
 	</array>
 </dict>
 </plist>

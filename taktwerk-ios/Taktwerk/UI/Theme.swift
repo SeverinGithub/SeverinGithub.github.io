@@ -169,9 +169,10 @@ struct MiniPattern: View {
             let rows = tracks.filter { pattern[$0.id] != nil }
             guard !rows.isEmpty else { return }
             let rh = size.height / CGFloat(rows.count)
-            let cw = size.width / 16
+            let n = max(16, rows.map { pattern[$0.id]?.count ?? 0 }.max() ?? 16)
+            let cw = size.width / CGFloat(n)
             for (ri, t) in rows.enumerated() {
-                for (i, v) in (pattern[t.id] ?? []).enumerated() where i < 16 {
+                for (i, v) in (pattern[t.id] ?? []).enumerated() where i < n {
                     let r = CGRect(x: CGFloat(i) * cw, y: CGFloat(ri) * rh, width: cw * 0.81, height: max(1, rh - 1))
                     ctx.fill(Path(r), with: .color(v > 0 ? Color(hex: hex, 0.35 + 0.65 * min(v, 1)) : Color(hex: 0x262b34)))
                 }
@@ -181,11 +182,28 @@ struct MiniPattern: View {
     }
 }
 
+/// Auswahl 16 oder 32 Steps – überall gleich
+struct StepModeMenu: View {
+    let mode: StepMode
+    var height: CGFloat = 36
+    let set: (StepMode) -> Void
+    var body: some View {
+        Menu {
+            Picker("Steps", selection: Binding(get: { mode }, set: { set($0) })) {
+                ForEach(StepMode.allCases) { m in Text(m.label).tag(m) }
+            }
+        } label: { SelectLabel(text: "Steps: " + mode.short, height: height) }
+        .accessibilityLabel("Anzahl Steps: " + mode.label)
+    }
+}
+
 /// Drehregler: vertikal ziehen
 struct Knob: View {
     let name: String
     @Binding var value: Double
     var onRelease: () -> Void = {}
+    /// Anzeige unter dem Regler, sonst 0 … 100
+    var display: ((Double) -> String)? = nil
     @State private var start: Double? = nil
 
     var body: some View {
@@ -212,14 +230,14 @@ struct Knob: View {
             }
             .frame(width: 70, height: 70)
             Text(name).font(.ui(11)).foregroundStyle(Color.ink)
-            Text("\(Int(value.rounded()))").font(.mono(10)).foregroundStyle(Color.muted).monospacedDigit()
+            Text(display?(value) ?? "\(Int(value.rounded()))").font(.mono(10)).foregroundStyle(Color.muted).monospacedDigit()
         }
         .contentShape(Rectangle())
         .gesture(DragGesture(minimumDistance: 1).onChanged { g in
             if start == nil { start = value }
             value = clamp(start! - g.translation.height * 0.6, 0, 100)
         }.onEnded { _ in start = nil; onRelease() })
-        .accessibilityElement().accessibilityLabel(name).accessibilityValue("\(Int(value.rounded()))")
+        .accessibilityElement().accessibilityLabel(name).accessibilityValue(display?(value) ?? "\(Int(value.rounded()))")
         .accessibilityAdjustableAction { d in value = clamp(value + (d == .increment ? 5 : -5), 0, 100); onRelease() }
     }
 }

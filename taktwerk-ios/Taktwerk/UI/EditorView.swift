@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Eigener Groove: alle sechs Teile selbst bauen, eigene Reihen mit Namen und Sound
+/// Creative Machine: eigenen Groove bauen, alle sechs Teile selbst, eigene Reihen mit Namen und Sound
 struct EditorView: View {
     @Environment(Taktwerk.self) private var tw
     @State private var base = "house"
@@ -13,7 +13,13 @@ struct EditorView: View {
         VStack(spacing: 0) {
             // Kopfzeile
             HStack(spacing: 14) {
-                Button("← Zurück") { tw.closeEditor() }.buttonStyle(PanelButtonStyle())
+                Button { tw.closeEditor() } label: { Label(tw.editorFromHome ? "Home" : "Taktwerk", systemImage: "chevron.left") }
+                    .buttonStyle(PanelButtonStyle())
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("CREATIVE").foregroundStyle(Color.ink)
+                    Text("MACHINE").foregroundStyle(Color.pV)
+                }
+                .font(.display(13)).tracking(0.6).fixedSize()
                 TextField("Name", text: $tw.draft.name)
                     .font(.ui(15)).foregroundStyle(Color.ink).padding(.horizontal, 12).frame(width: 210, height: 40)
                     .background(RoundedRectangle(cornerRadius: 10).fill(Color.panel))
@@ -83,7 +89,9 @@ struct EditorView: View {
     @ViewBuilder private var tools: some View {
         VStack(alignment: .leading, spacing: 10) {
             if let r = tw.selRow { rowPanel(r) }
-            SectionLabel("Teil")
+            SectionLabel("Steps")
+            StepModeMenu(mode: tw.draft.mode) { tw.edSetMode($0) }
+            SectionLabel("Teil").padding(.top, 6)
             HStack(spacing: 6) {
                 Button("Würfeln") { tw.edDice(base: base) }.buttonStyle(PanelButtonStyle(height: 36, wide: true))
                 Button("Leeren") { tw.edClear() }.buttonStyle(PanelButtonStyle(height: 36, wide: true))
@@ -154,14 +162,16 @@ struct EditorView: View {
 struct SoundMenu: View {
     @Environment(Taktwerk.self) private var tw
     let current: String
+    var synth = true
+    var title = "Sound der Reihe"
     let pick: (String) -> Void
     var body: some View {
         Menu {
-            Section("Synth") {
+            if synth { Section("Synth") {
                 ForEach(SYNTH_OPTS, id: \.id) { o in
                     Button { pick("synth|" + o.id) } label: { label(o.label, "synth|" + o.id) }
                 }
-            }
+            } }
             if let lib = tw.library {
                 Section("Library") {
                     ForEach(ALL_GROUPS, id: \.self) { g in
@@ -179,12 +189,14 @@ struct SoundMenu: View {
         } label: {
             SelectLabel(text: text, height: 36)
         }
-        .accessibilityLabel("Sound der Reihe")
+        .accessibilityLabel(title)
     }
     @ViewBuilder func label(_ t: String, _ v: String) -> some View {
         if v == current { Label(t, systemImage: "checkmark") } else { Text(t) }
     }
     var text: String {
+        if current.isEmpty { return "Aus den Quellen wählen" }
+        if current.hasPrefix("file|") { return "Eigene Datei" }
         let p = current.split(separator: "|", maxSplits: 2).map(String.init)
         if p.first == "sample", p.count == 3 {
             return p[2] + (tw.library?.find(p[1], p[2]) == nil ? " (hier ohne Sample)" : "")
@@ -200,19 +212,15 @@ struct EditorGrid: View {
         let pat = tw.draft.parts[part] ?? [:]
         let tracks = TRACKS + tw.draft.rows
         let head = tw.playing && tw.vis.editing ? tw.vis.step : -1
+        let m = tw.draft.mode, gap: CGFloat = m.count > 16 ? 2 : 5
         VStack(spacing: 5) {
-            HStack(spacing: 5) {
-                Color.clear.frame(width: 110, height: 18)
-                ForEach(0..<16, id: \.self) { i in
-                    Text(i % 4 == 0 ? "\(i / 4 + 1)" : "·").font(.mono(9)).foregroundStyle(i % 4 == 0 ? Color.muted : Color.dim).frame(maxWidth: .infinity)
-                }
-            }
+            StepRuler(mode: m, labelWidth: 110, gap: gap).frame(height: 18)
             ForEach(Array(tracks.enumerated()), id: \.element.id) { ri, t in
-                HStack(spacing: 5) {
+                HStack(spacing: gap) {
                     TrackLabel(track: t, muted: false, selected: t.id == tw.selTrack, color: part.color, width: 110) { tw.selTrack = t.id }
-                    ForEach(0..<16, id: \.self) { i in
+                    ForEach(0..<m.count, id: \.self) { i in
                         let v = pat[t.id]?[i] ?? 0
-                        StepCell(v: v, hex: part.hex, quarter: (i / 4) % 2 == 1, head: head == i,
+                        StepCell(v: v, hex: part.hex, quarter: m.shaded(i), head: head == i,
                                  hit: head == i && ri < tw.vis.hits.count && tw.vis.hits[ri])
                             .onTapGesture { tw.edCell(t.id, i) }
                             .accessibilityLabel("\(t.name), Schritt \(i + 1): \(v == 0 ? "aus" : v >= 0.9 ? "betont" : v >= 0.6 ? "an" : "leise")")

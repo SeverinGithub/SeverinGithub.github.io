@@ -1,3 +1,4 @@
+import os
 import Foundation
 
 // Bausteine der Klangerzeugung. Die Synth-Stimmen sind so gebaut wie in der Web-Fassung
@@ -219,6 +220,11 @@ final class SampleVoice: Voice {
     private var pos = 0.0
     private var chokeFrame = Int64.max
     private var chokeTau = 0.03
+    /// Tonhöhe als Faktor (2 = eine Oktave höher), dazu ein Pitch-Rad, das live mitwirkt
+    var rate = 1.0
+    var bend: PitchBend? = nil
+    /// Einblenden in Sekunden
+    var attack = 0.0
 
     init(_ data: SampleData, from: Int, count: Int, gain: Float, group: Int) {
         self.data = data; self.from = from; self.count = max(0, min(count, data.samples.count - from)); self.gain = gain; self.group = group
@@ -231,7 +237,8 @@ final class SampleVoice: Voice {
     func render(_ out: UnsafeMutablePointer<Float>, frames: Int, bufStart: Int64, sr: Double) -> Bool {
         let first = max(0, Int(startFrame - bufStart))
         if first >= frames { return true }
-        let step = data.sr / sr
+        let step = data.sr / sr * rate * (bend?.value ?? 1)
+        let atk = attack * sr
         return data.samples.withUnsafeBufferPointer { p -> Bool in
             for f in first..<frames {
                 let i = Int(pos)
@@ -239,6 +246,7 @@ final class SampleVoice: Voice {
                 let fr = Float(pos - Double(i))
                 var s = (Float(p[from + i]) * (1 - fr) + Float(p[from + i + 1]) * fr) * (1 / 32767)
                 let abs = bufStart + Int64(f)
+                if atk > 1 { let age = Double(abs - startFrame); if age < atk { s *= Float(age / atk) } }
                 if abs >= chokeFrame {
                     let k = Float(Foundation.exp(-Double(abs - chokeFrame) / sr / chokeTau))
                     if k < 1e-4 { return false }
@@ -249,6 +257,15 @@ final class SampleVoice: Voice {
             }
             return true
         }
+    }
+}
+
+/// Pitch-Rad: die Oberfläche setzt den Faktor, laufende Stimmen lesen ihn einmal pro Block
+final class PitchBend: @unchecked Sendable {
+    private let lock = OSAllocatedUnfairLock(initialState: 1.0)
+    var value: Double {
+        get { lock.withLock { $0 } }
+        set { lock.withLock { $0 = newValue } }
     }
 }
 

@@ -35,6 +35,53 @@ struct Track: Identifiable, Hashable {
     var src: String? = nil
 }
 
+/// Wie viele Steps ein Pattern hat und was sie bedeuten. 16 ist der Standard wie bisher.
+enum StepMode: String, CaseIterable, Codable, Identifiable {
+    case s16      // 16 Steps = 1 Takt in 16teln
+    case bars2    // 32 Steps = 2 Takte in 16teln
+    case fine     // 32 Steps = 1 Takt in 32teln
+    var id: String { rawValue }
+    var count: Int { self == .s16 ? 16 : 32 }
+    /// Steps pro Viertel
+    var perBeat: Int { self == .fine ? 8 : 4 }
+    /// Länge eines Steps in Vierteln
+    var beats: Double { 1 / Double(perBeat) }
+    var label: String {
+        switch self { case .s16: "16 Steps · 1 Takt"; case .bars2: "32 Steps · 2 Takte"; case .fine: "32 Steps · 32tel" }
+    }
+    var short: String {
+        switch self { case .s16: "16"; case .bars2: "32 · 2 Takte"; case .fine: "32 · 32tel" }
+    }
+
+    /// Beschriftung über dem Raster: Zählzeit am Viertel, sonst ein Punkt
+    func ruler(_ i: Int) -> String {
+        guard i % perBeat == 0 else { return "·" }
+        let beat = i / perBeat
+        if self == .bars2 && beat % 4 == 0 { return "T\(beat / 4 + 1)" }
+        return "\(beat % 4 + 1)"
+    }
+    /// Jedes zweite Viertel abgesetzt, damit man die Zählzeiten sieht
+    func shaded(_ i: Int) -> Bool { (i / perBeat) % 2 == 1 }
+}
+
+/// Eine Spur in einen anderen Step-Modus umrechnen, ohne Schläge zu verlieren, wo es geht
+func resample(_ lane: Steps, from f: StepMode, to t: StepMode) -> Steps {
+    if f == t { return lane.count == t.count ? lane : Array((lane + Array(repeating: 0, count: t.count)).prefix(t.count)) }
+    let src = Array((lane + Array(repeating: 0, count: f.count)).prefix(f.count))
+    // erst auf einen Takt in 16teln
+    let bar: Steps
+    switch f {
+    case .s16: bar = src
+    case .bars2: bar = Array(src.prefix(16))
+    case .fine: bar = (0..<16).map { max(src[2 * $0], src[2 * $0 + 1]) }
+    }
+    switch t {
+    case .s16: return bar
+    case .bars2: return bar + bar                                   // zweiter Takt wie der erste
+    case .fine: return bar.flatMap { [$0, 0] }                       // jedes 16tel auf den geraden 32tel-Platz
+    }
+}
+
 let TRACKS: [Track] = [
     Track(id: "kick", name: "Kick"), Track(id: "snare", name: "Snare"), Track(id: "clap", name: "Clap"),
     Track(id: "hat", name: "Hat"), Track(id: "open", name: "Open Hat"), Track(id: "perc", name: "Perc"),

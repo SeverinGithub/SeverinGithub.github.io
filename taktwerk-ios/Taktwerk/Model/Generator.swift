@@ -7,13 +7,13 @@ typealias Parts = [PartKey: Pattern]
 func rnd() -> Double { Double.random(in: 0..<1) }
 func pick<T>(_ a: [T]) -> T { a[Int(rnd() * Double(a.count)) % a.count] }
 func clamp<T: Comparable>(_ v: T, _ a: T, _ b: T) -> T { max(a, min(b, v)) }
-func zeros() -> Steps { Array(repeating: 0, count: 16) }
+func zeros(_ n: Int = 16) -> Steps { Array(repeating: 0, count: n) }
 
 /// "x" betont, "o" an, "g" Ghost, "." aus
-func parse(_ s: String) -> Steps {
+func parse(_ s: String, _ n: Int = 16) -> Steps {
     var out = s.map { c -> Double in c == "x" ? 1 : c == "o" ? 0.75 : c == "g" ? 0.38 : 0 }
-    if out.count < 16 { out += Array(repeating: 0, count: 16 - out.count) }
-    return Array(out.prefix(16))
+    if out.count < n { out += Array(repeating: 0, count: n - out.count) }
+    return Array(out.prefix(n))
 }
 func encodeStep(_ v: Double) -> Character { v >= 0.9 ? "x" : v >= 0.6 ? "o" : v > 0 ? "g" : "." }
 
@@ -24,10 +24,10 @@ func euclid(_ k: Int, _ n: Int, _ rot: Int) -> Steps {
 }
 
 /// Fehlende Spuren eigener Reihen ergänzen (optional aus einem älteren Stand übernehmen)
-func fillRows(_ parts: inout Parts, _ rows: [Track], keepFrom: Parts? = nil) {
+func fillRows(_ parts: inout Parts, _ rows: [Track], keepFrom: Parts? = nil, n: Int = 16) {
     for k in PartKey.allCases {
         var p = parts[k] ?? [:]
-        for r in rows where p[r.id] == nil { p[r.id] = keepFrom?[k]?[r.id] ?? zeros() }
+        for r in rows where p[r.id] == nil { p[r.id] = keepFrom?[k]?[r.id] ?? zeros(n) }
         parts[k] = p
     }
 }
@@ -92,10 +92,49 @@ func makeParts(_ st: Style, variation: Double) -> Parts {
     return out
 }
 
-func emptyPart() -> Pattern {
+func emptyPart(_ n: Int = 16) -> Pattern {
     var o: Pattern = [:]
-    for t in TRACKS { o[t.id] = zeros() }
+    for t in TRACKS { o[t.id] = zeros(n) }
     return o
+}
+
+/// Alle Teile in einen anderen Step-Modus umrechnen
+func resampleParts(_ P: Parts, from f: StepMode, to t: StepMode) -> Parts {
+    P.mapValues { $0.mapValues { resample($0, from: f, to: t) } }
+}
+
+/// Teile eines Stils im gewählten Step-Modus. Bei 16 genau wie bisher.
+func genParts(_ st: Style, variation: Double, mode: StepMode) -> Parts {
+    let P = makeParts(st, variation: variation)
+    switch mode {
+    case .s16:
+        return P
+    case .bars2:
+        // Zwei Takte: der zweite antwortet auf den ersten, statt ihn nur zu wiederholen
+        func cat(_ a: Pattern, _ b: Pattern) -> Pattern {
+            var o: Pattern = [:]
+            for k in Set(a.keys).union(b.keys) { o[k] = (a[k] ?? zeros()) + (b[k] ?? zeros()) }
+            return o
+        }
+        /// a, aber ab Step `from` mit b weiter (kleiner Turnaround am Ende)
+        func turn(_ a: Pattern, _ b: Pattern, from: Int) -> Pattern {
+            var o = a
+            for (k, lane) in a { let other = b[k] ?? zeros(); o[k] = (0..<16).map { $0 < from ? lane[$0] : other[$0] } }
+            return o
+        }
+        let I = P[.intro]!, A = P[.a]!, B = P[.b]!, V = P[.v]!, F = P[.fill]!, R = P[.brk]!
+        return [.intro: cat(I, turn(I, A, from: 8)), .a: cat(A, turn(A, V, from: 12)), .b: cat(B, turn(B, A, from: 12)),
+                .v: cat(V, turn(V, B, from: 8)), .fill: cat(A, F), .brk: cat(R, R)]
+    case .fine:
+        // 32tel: das Muster auf den geraden Plätzen, dazu Hat-Wirbel und Vorschläge, die nur in 32teln gehen
+        var O = resampleParts(P, from: .s16, to: .fine)
+        func setHat(_ k: PartKey, _ i: Int, _ v: Double) { if (O[k]?["hat"]?[i] ?? 1) == 0 { O[k]!["hat"]![i] = v } }
+        for k in [PartKey.a, .b] where rnd() < 0.6 { setHat(k, pick([13, 29]), 0.3); if rnd() < 0.5 { setHat(k, pick([5, 21]), 0.28) } }
+        for i in [7, 15, 23, 31] where rnd() < 0.7 { setHat(.v, i, 0.32) }
+        for (j, i) in (24..<32).enumerated() { O[.fill]!["hat"]![i] = 0.3 + 0.5 * Double(j) / 7 } // Wirbel auf dem letzten Viertel
+        if rnd() < 0.5 { setHat(.intro, 31, 0.3) }
+        return O
+    }
 }
 
 // MARK: - Eigene Grooves (gleiches Format wie die Web-Fassung, damit sie austauschbar bleiben)
@@ -108,26 +147,29 @@ struct GrooveDoc: Codable, Identifiable {
     var bpm: Int
     var swing: Double
     var rows: [RowDoc]
-    /// Teil -> Spur -> 16 Zeichen ("x", "o", "g", ".")
+    /// Teil -> Spur -> 16 oder 32 Zeichen ("x", "o", "g", ".")
     var parts: [String: [String: String]]
     var updated: Double
+    /// nil = 16 Steps wie im Web; sonst "bars2" oder "fine" (32 Steps, die Web-Fassung liest dann nur die ersten 16)
+    var steps: String? = nil
+    var mode: StepMode { steps.flatMap(StepMode.init(rawValue:)) ?? .s16 }
 }
 
-func encodeParts(_ P: Parts, rows: [Track]) -> [String: [String: String]] {
+func encodeParts(_ P: Parts, rows: [Track], n: Int = 16) -> [String: [String: String]] {
     var o: [String: [String: String]] = [:]
     for k in PartKey.allCases {
         var lanes: [String: String] = [:]
-        for t in TRACKS + rows { lanes[t.id] = String((P[k]?[t.id] ?? zeros()).map(encodeStep)) }
+        for t in TRACKS + rows { lanes[t.id] = String((P[k]?[t.id] ?? zeros(n)).map(encodeStep)) }
         o[k.rawValue] = lanes
     }
     return o
 }
 
-func decodeParts(_ E: [String: [String: String]], rows: [Track]) -> Parts {
+func decodeParts(_ E: [String: [String: String]], rows: [Track], n: Int = 16) -> Parts {
     var o: Parts = [:]
     for k in PartKey.allCases {
         var p: Pattern = [:]
-        for t in TRACKS + rows { p[t.id] = parse(E[k.rawValue]?[t.id] ?? "") }
+        for t in TRACKS + rows { p[t.id] = parse(E[k.rawValue]?[t.id] ?? "", n) }
         o[k] = p
     }
     return o

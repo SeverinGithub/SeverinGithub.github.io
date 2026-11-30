@@ -1,3 +1,4 @@
+import AVFoundation
 import Foundation
 import Observation
 import QuartzCore
@@ -30,19 +31,31 @@ final class Taktwerk {
     var mutes: Set<String> = []
     var macros: [String: Double] = Dictionary(uniqueKeysWithValues: MACROS.map { ($0.id, $0.initial) })
     var queued: PartKey? = nil
+    /// Step-Modus des laufenden Patterns (eigene Grooves bringen ihren mit)
+    var mode: StepMode = .s16
+    /// Gewählter Step-Modus für die erzeugten Stile
+    var genMode: StepMode = .s16
     private var lastOfPhrase: PartKey? = nil
     private var pendingDrop = false
 
     // Editor
-    struct Draft { var id: String?; var name: String; var bpm: Int; var swing: Double; var rows: [Track]; var parts: Parts }
+    struct Draft { var id: String?; var name: String; var bpm: Int; var swing: Double; var rows: [Track]; var parts: Parts; var mode: StepMode = .s16 }
     var editing = false
     var draft = Draft(id: nil, name: "", bpm: 120, swing: 0, rows: [], parts: [:])
     var editPart: PartKey = .a
     var selTrack = "kick"
 
     // Navigation
-    enum Screen { case home, play, sounds }
+    enum Screen { case home, play, pads, sampler, midi, sounds }
     var screen: Screen = .home
+    /// Creative Machine wurde vom Home-Bildschirm geöffnet: Zurück führt wieder dorthin
+    var editorFromHome = false
+    /// Der zweite Bereich mit eigenem Takt: 16 Pads und Pattern
+    @ObservationIgnored private(set) var pads: PadMachine!
+    /// Ein Sound auf 25 Tasten
+    @ObservationIgnored private(set) var sampler: Sampler!
+    /// Das iPad als MIDI-Controller
+    @ObservationIgnored private(set) var midi: MidiMachine!
     /// nur für Tests: welcher Reiter rechts offen ist
     var debugTab = 0
 
@@ -74,6 +87,9 @@ final class Taktwerk {
     // Tap-Tempo
     private var taps: [Double] = []
 
+    /// Ton geht über Bluetooth oder AirPlay (hörbare Verzögerung)
+    var wirelessOut = false
+
     // Anzeige
     struct Vis { var step = -1; var bar = 0; var part: PartKey = .intro; var phrase = 1; var editing = false; var hits: [Bool] = [] }
     var vis = Vis()
@@ -93,10 +109,18 @@ final class Taktwerk {
         let d = UserDefaults.standard
         if let s = d.string(forKey: "style"), styles[s] != nil { style = s }
         if let s = d.string(forKey: "soundSet") { soundSet = s }
+        if let m = d.string(forKey: "stepMode").flatMap(StepMode.init(rawValue:)) { genMode = m }
         loadSettings()
         applyStyle(style)
         frameTimer = Timer(timeInterval: 1 / 60, repeats: true) { [weak self] _ in MainActor.assumeIsolated { self?.frame() } }
         RunLoop.main.add(frameTimer!, forMode: .common)
+        wirelessOut = AudioCore.wirelessOutput
+        NotificationCenter.default.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.wirelessOut = AudioCore.wirelessOutput }
+        }
+        pads = PadMachine(self)
+        sampler = Sampler(self)
+        midi = MidiMachine(self)
         Task { await loadSamples() }
     }
 
@@ -162,11 +186,14 @@ final class Taktwerk {
         if autoReverb { fx["reverb"] = Self.STYLE_REVERB[k] ?? 15; applyFX() }
         if st.custom, let g = st.groove {
             rows = sanitizeRows(g.rows)
-            parts = decodeParts(g.parts, rows: rows)
+            mode = g.mode
+            parts = decodeParts(g.parts, rows: rows, n: mode.count)
         } else {
             rows = []
-            parts = makeParts(st, variation: macros["variation"]!)
+            mode = genMode
+            parts = genParts(st, variation: macros["variation"]!, mode: mode)
         }
+        if step >= mode.count { step %= mode.count }
         if !playing { phrase = 1; bar = 0; locked = .init(repeating: false, count: 16); buildChain(); view = .intro }
         else { buildChain(from: min(bar + 1, 16)) }
     }
@@ -177,6 +204,24 @@ final class Taktwerk {
     }
 
     func setBpm(_ v: Int) { bpm = clamp(v, 60, 190) }
+
+    /// Step-Modus wählen: Stile werden neu erzeugt, ein eigener Groove wird nur für jetzt umgerechnet
+    func setStepMode(_ m: StepMode) {
+        guard m != mode else { return }
+        if curStyle.custom {
+            parts = resampleParts(parts, from: mode, to: m)
+            say("Nur für jetzt umgerechnet. Dauerhaft änderst du es in der Creative Machine (Stift).")
+        } else {
+            genMode = m
+            UserDefaults.standard.set(m.rawValue, forKey: "stepMode")
+            parts = genParts(curStyle, variation: macros["variation"]!, mode: m)
+        }
+        mode = m
+        step %= m.count
+    }
+
+    /// Step-Modus, der gerade spielt (im Editor der des Entwurfs)
+    var curMode: StepMode { editing ? draft.mode : mode }
 
     // MARK: - Klang
 
@@ -248,6 +293,11 @@ final class Taktwerk {
         synth(p[1], t, v, send: 0.8)
     }
 
+    /// Einen Sound spielen, wie ihn eigene Reihen und die Pad Machine beschreiben ("sample|gruppe|name" oder "synth|id")
+    func playSource(_ src: String, _ t: Double, _ v: Double) {
+        trigRow(Track(id: "pad", name: "", src: src), t, v)
+    }
+
     /// Ein Sample im Sounds-Bereich anhören
     func preview(_ e: SampleEntry) {
         core.start(); applyFX()
@@ -288,6 +338,9 @@ final class Taktwerk {
         if let saved, saved == "synth" || ids.contains(saved) { kit = saved; userKit = true }
         else if !userKit || !ids.contains(kit) { kit = ids.contains("tomo") ? "tomo" : (ids.first ?? "synth") }
         buildBank(); updateKitInfo()
+        pads.libraryReady()
+        sampler.libraryReady()
+        midi.libraryReady()
     }
 
     func setKit(_ k: String) {
@@ -349,6 +402,9 @@ final class Taktwerk {
         applyFX(); saveMix()
         say("Mixer und Effekte zurückgesetzt.")
     }
+
+    /// Audio schon beim Öffnen von Pads oder Sampler starten, damit der erste Anschlag nicht auf die Engine warten muss
+    func warmUp() { core.start(); applyFX() }
 
     func applyFX() {
         let m = master / 80
@@ -416,14 +472,15 @@ final class Taktwerk {
             }
         }
         if key != .intro && key != .fill, var sn = p["snare"] {
-            let cl = p["clap"] ?? zeros()
-            for i in 0..<16 where sn[i] == 0 && cl[i] == 0 && i % 4 != 0 && rnd() < gh * 0.14 { sn[i] = 0.16 + rnd() * 0.12 }
+            let cl = p["clap"] ?? zeros(sn.count)
+            let pb = mode.perBeat, ghostRate = 0.14 * 4 / Double(pb) // in 32teln nicht doppelt so viele Ghosts
+            for i in 0..<sn.count where sn[i] == 0 && (i < cl.count ? cl[i] : 0) == 0 && i % pb != 0 && rnd() < gh * ghostRate { sn[i] = 0.16 + rnd() * 0.12 }
             p["snare"] = sn
         }
         return p
     }
 
-    private var stepDur: Double { 60 / Double(editing ? draft.bpm : bpm) / 4 * (half && !editing ? 2 : 1) }
+    private var stepDur: Double { 60 / Double(editing ? draft.bpm : bpm) * curMode.beats * (half && !editing ? 2 : 1) }
 
     private func advanceBar() {
         if hold || editing { return } // Teil halten, im Editor immer
@@ -449,17 +506,20 @@ final class Taktwerk {
                 crash = prev == .fill && chain[bar] != .brk
             }
             let sd = stepDur
-            // Swing auf den 16teln, im Jazz auf den Achteln (bis zur Triole)
+            let m = curMode
+            // Swing auf den 16teln, im Jazz auf den Achteln (bis zur Triole). Gemessen in 16teln, auch bei 32teln.
             let st8 = !editing && curStyle.swing8
-            let sw = ((editing ? draft.swing : macros["swing"]!) / 100) * (st8 ? 0.67 : 0.33) * sd
+            let d16 = sd * Double(m.perBeat) / 4
+            let sw = ((editing ? draft.swing : macros["swing"]!) / 100) * (st8 ? 0.67 : 0.33) * d16
             let hum = macros["human"]! / 100
-            let t0 = nextTime + ((st8 ? step % 4 == 2 : step % 2 == 1) ? sw : 0)
+            let pos16 = m == .fine ? step / 2 : step
+            let t0 = nextTime + ((st8 ? pos16 % 4 == 2 : pos16 % 2 == 1) ? sw : 0)
             let TL = allTracks
             for tr in TL {
                 let v = curBar[tr.id]?[step] ?? 0
                 if v == 0 || (mutes.contains(tr.id) && !editing) { continue }
                 if !editing && !solos.isEmpty && !solos.contains(tr.id) { continue }
-                if half && !editing && tr.id == "kick" && step == 8 { continue }
+                if half && !editing && tr.id == "kick" && step % (m.perBeat * 4) == m.perBeat * 2 { continue }
                 let jt = hum * (rnd() * 2 - 1) * 0.009
                 let vv = clamp(v * (1 - hum * 0.25 * rnd()), 0.05, 1.1) * (editing ? 1 : levelGain(tr.id))
                 let tt = max(core.currentTime, t0 + jt)
@@ -470,11 +530,12 @@ final class Taktwerk {
             visQ.append((t0, Vis(step: step, bar: bar, part: curPart, phrase: phrase, editing: editing, hits: hits)))
             nextTime += sd
             step += 1
-            if step >= 16 { step = 0; advanceBar() }
+            if step >= m.count { step = 0; advanceBar() }
         }
     }
 
     func start() {
+        pads.stop() // es läuft immer nur eine Maschine
         core.start(); applyFX()
         playing = true; step = 0; nextTime = core.currentTime + 0.06
         let t = Timer(timeInterval: 0.025, repeats: true) { [weak self] _ in MainActor.assumeIsolated { self?.scheduler() } }
@@ -539,7 +600,7 @@ final class Taktwerk {
     func padHalf() { half.toggle() }
     func padMutate() {
         if curStyle.custom { return say("Eigene Grooves bleiben, wie du sie gebaut hast. Ändern über den Stift.") }
-        let np = makeParts(curStyle, variation: macros["variation"]!)
+        let np = genParts(curStyle, variation: macros["variation"]!, mode: mode)
         parts[.b] = np[.b]; parts[.v] = np[.v]
         say("Groove B und Variation sind neu.")
     }
@@ -548,7 +609,7 @@ final class Taktwerk {
     func unlock() { locked = .init(repeating: false, count: 16) }
     func regenParts() {
         if curStyle.custom { return say("Eigene Grooves bleiben, wie du sie gebaut hast. Ändern über den Stift.") }
-        parts = makeParts(curStyle, variation: macros["variation"]!)
+        parts = genParts(curStyle, variation: macros["variation"]!, mode: mode)
         say("Alle Teile neu erzeugt.")
     }
     func tapPart(_ k: PartKey) {
@@ -565,7 +626,7 @@ final class Taktwerk {
     func macroReleased(_ id: String) { if id == "variation" || id == "fills" { reroll() } }
     func toggleMute(_ id: String) { if mutes.contains(id) { mutes.remove(id) } else { mutes.insert(id) } }
     func toggleCell(_ key: PartKey, _ track: String, _ i: Int) {
-        var lane = parts[key]?[track] ?? zeros()
+        var lane = parts[key]?[track] ?? zeros(mode.count)
         lane[i] = lane[i] > 0 ? 0 : 0.85
         parts[key, default: [:]][track] = lane
     }
@@ -601,22 +662,35 @@ final class Taktwerk {
         let n = customOrder.count + 1
         if let st, let g = st.groove {
             let r = sanitizeRows(g.rows)
-            draft = Draft(id: id, name: st.name, bpm: st.bpm, swing: st.swing, rows: r, parts: decodeParts(g.parts, rows: r))
+            draft = Draft(id: id, name: st.name, bpm: st.bpm, swing: st.swing, rows: r, parts: decodeParts(g.parts, rows: r, n: g.mode.count), mode: g.mode)
         } else {
-            draft = Draft(id: nil, name: "Mein Groove \(n)", bpm: bpm, swing: macros["swing"]!.rounded(), rows: rows, parts: parts)
+            draft = Draft(id: nil, name: "Mein Groove \(n)", bpm: bpm, swing: macros["swing"]!.rounded(), rows: rows, parts: parts, mode: mode)
         }
-        fillRows(&draft.parts, draft.rows)
+        fillRows(&draft.parts, draft.rows, n: draft.mode.count)
         editPart = .a; selTrack = "kick"
         editing = true
     }
 
-    func closeEditor() { if playing { stop() }; editing = false }
+    func closeEditor() {
+        if playing { stop() }
+        editing = false
+        if editorFromHome { screen = .home }
+        editorFromHome = false
+    }
+
+    /// Creative Machine vom Home-Bildschirm: neuer Groove, Zurück führt nach Home
+    func openCreative() {
+        pads.stop()
+        screen = .play
+        openEditor(nil)
+        editorFromHome = true
+    }
 
     var selRow: Track? { draft.rows.first { $0.id == selTrack } }
     var selTrackName: String { (TRACKS + draft.rows).first { $0.id == selTrack }?.name ?? "Kick" }
 
     func edCell(_ track: String, _ i: Int) {
-        var lane = draft.parts[editPart]?[track] ?? zeros()
+        var lane = draft.parts[editPart]?[track] ?? zeros(draft.mode.count)
         let v = lane[i]
         lane[i] = v == 0 ? 0.75 : v >= 0.9 ? 0.38 : v >= 0.6 ? 1 : 0 // an → betont → leise → aus
         draft.parts[editPart, default: [:]][track] = lane
@@ -624,19 +698,32 @@ final class Taktwerk {
     }
 
     private func edLane(_ f: (inout Steps) -> Void) {
-        var lane = draft.parts[editPart]?[selTrack] ?? zeros()
+        var lane = draft.parts[editPart]?[selTrack] ?? zeros(draft.mode.count)
         f(&lane)
         draft.parts[editPart, default: [:]][selTrack] = lane
     }
     func edRotate(_ dir: Int) { edLane { l in if dir < 0 { l.append(l.removeFirst()) } else { l.insert(l.removeLast(), at: 0) } } }
-    func edTrackClear() { edLane { $0 = zeros() } }
-    func edEuclid(_ k: Int) { edLane { $0 = euclid(k, 16, 0).map { $0 > 0 ? 0.75 : 0 } } }
-    func edClear() { draft.parts[editPart] = emptyPart(); fillRows(&draft.parts, draft.rows) }
+    func edTrackClear() { edLane { $0 = zeros(draft.mode.count) } }
+    func edEuclid(_ k: Int) {
+        // bei zwei Takten in jedem Takt gleich verteilt
+        let n = draft.mode
+        edLane { $0 = (n == .bars2 ? euclid(k, 16, 0) + euclid(k, 16, 0) : euclid(k, n.count, 0)).map { $0 > 0 ? 0.75 : 0 } }
+    }
+    func edClear() { draft.parts[editPart] = emptyPart(draft.mode.count); fillRows(&draft.parts, draft.rows, n: draft.mode.count) }
+
+    /// Step-Modus des Entwurfs ändern: alle Teile werden umgerechnet
+    func edSetMode(_ m: StepMode) {
+        guard m != draft.mode else { return }
+        draft.parts = resampleParts(draft.parts, from: draft.mode, to: m)
+        draft.mode = m
+        if step >= m.count { step %= m.count }
+    }
     func edDice(base: String) {
         // würfelt die festen Spuren neu, eigene Reihen bleiben stehen
         let keep: Parts = [editPart: draft.parts[editPart] ?? [:]]
-        draft.parts[editPart] = base == "empty" ? emptyPart() : makeParts(styles[base]!, variation: macros["variation"]!)[editPart]
-        fillRows(&draft.parts, draft.rows, keepFrom: keep)
+        let n = draft.mode
+        draft.parts[editPart] = base == "empty" ? emptyPart(n.count) : genParts(styles[base]!, variation: macros["variation"]!, mode: n)[editPart]
+        fillRows(&draft.parts, draft.rows, keepFrom: keep, n: n.count)
     }
     func edCopy(from: PartKey) {
         draft.parts[editPart] = draft.parts[from]
@@ -645,13 +732,13 @@ final class Taktwerk {
     func edLoadBase(_ base: String) {
         let keep = draft.parts
         if base == "empty" {
-            draft.parts = Dictionary(uniqueKeysWithValues: PartKey.allCases.map { ($0, emptyPart()) })
-            fillRows(&draft.parts, draft.rows)
+            draft.parts = Dictionary(uniqueKeysWithValues: PartKey.allCases.map { ($0, emptyPart(draft.mode.count)) })
+            fillRows(&draft.parts, draft.rows, n: draft.mode.count)
             say("Alle Teile geleert.")
         } else {
             let st = styles[base]!
-            draft.parts = makeParts(st, variation: macros["variation"]!)
-            fillRows(&draft.parts, draft.rows, keepFrom: keep)
+            draft.parts = genParts(st, variation: macros["variation"]!, mode: draft.mode)
+            fillRows(&draft.parts, draft.rows, keepFrom: keep, n: draft.mode.count)
             draft.bpm = st.bpm; draft.swing = st.swing
             say("Alle Teile im Stil \(st.name) erzeugt.")
         }
@@ -660,7 +747,7 @@ final class Taktwerk {
     func addRow() {
         guard draft.rows.count < 8 else { return }
         let r = Track(id: "r" + String(Int(Date().timeIntervalSince1970 * 1000), radix: 36), name: "Neue Reihe", src: "synth|tom")
-        draft.rows.append(r); fillRows(&draft.parts, [r])
+        draft.rows.append(r); fillRows(&draft.parts, [r], n: draft.mode.count)
         selTrack = r.id
     }
     func renameRow(_ name: String) {
@@ -705,10 +792,11 @@ final class Taktwerk {
         let name = String((d.name.trimmingCharacters(in: .whitespaces).isEmpty ? "Mein Groove" : d.name.trimmingCharacters(in: .whitespaces)).prefix(24))
         let id = d.id ?? ("g" + String(Int(Date().timeIntervalSince1970 * 1000), radix: 36))
         let rowDocs = d.rows.map { RowDoc(id: $0.id, name: $0.name, src: $0.src ?? "synth|tom") }
-        let doc = GrooveDoc(id: id, name: name, bpm: d.bpm, swing: d.swing, rows: rowDocs, parts: encodeParts(d.parts, rows: d.rows),
-                            updated: Date().timeIntervalSince1970 * 1000)
+        let doc = GrooveDoc(id: id, name: name, bpm: d.bpm, swing: d.swing, rows: rowDocs, parts: encodeParts(d.parts, rows: d.rows, n: d.mode.count),
+                            updated: Date().timeIntervalSince1970 * 1000, steps: d.mode == .s16 ? nil : d.mode.rawValue)
         addCustom(doc)
         let ok = saveGrooves()
+        editorFromHome = false // nach dem Speichern läuft der Groove im Taktwerk
         closeEditor(); setStyle(id)
         say(ok ? "„\(name)“ gespeichert." : "„\(name)“ läuft jetzt, konnte aber nicht dauerhaft gespeichert werden.")
     }

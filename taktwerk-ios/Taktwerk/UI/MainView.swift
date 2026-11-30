@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Wurzel: Home, Taktwerk oder Sounds – dazu Meldungen
+/// Wurzel: Home, Taktwerk (mit Creative Machine), Pad Machine oder Sounds – dazu Meldungen
 struct MainView: View {
     @Environment(Taktwerk.self) private var tw
     @Environment(\.scenePhase) private var phase
@@ -11,6 +11,9 @@ struct MainView: View {
             switch tw.screen {
             case .home: HomeView().transition(.opacity)
             case .play: PlayView().transition(.opacity)
+            case .pads: PadMachineView().transition(.opacity)
+            case .sampler: SamplerView().transition(.opacity)
+            case .midi: MidiMachineView().transition(.opacity)
             case .sounds: SoundsView().transition(.opacity)
             }
             if let msg = tw.toast {
@@ -27,20 +30,38 @@ struct MainView: View {
         .ignoresSafeArea(.keyboard)
         .animation(.easeOut(duration: 0.2), value: tw.toast)
         .animation(.easeOut(duration: 0.18), value: tw.screen)
-        .onKeyPress(.space) { if tw.screen == .play { tw.toggle(); return .handled }; return .ignored }
+        .onKeyPress(.space) {
+            if tw.screen == .play { tw.toggle(); return .handled }
+            if tw.screen == .pads { tw.pads.toggle(); return .handled }
+            return .ignored
+        }
         .onChange(of: phase) { _, p in
-            if p == .background && !tw.backgroundPlay && tw.playing { tw.stop() }
+            if p == .background {
+                tw.pads.flush(); tw.sampler.flush()
+                if !tw.backgroundPlay { if tw.playing { tw.stop() }; tw.pads.stop() }
+            }
+            if p == .active && (tw.screen == .pads || tw.screen == .sampler || tw.screen == .midi) { tw.warmUp() }
         }
         .onChange(of: tw.keepAwake, initial: true) { _, on in UIApplication.shared.isIdleTimerDisabled = on }
         #if DEBUG
         .task {
-            // Nur zum Testen im Simulator: -play, -sounds, -autoplay, -editor, -mixer, -fx, -importPath <Ordner>
+            // Nur zum Testen im Simulator: -play, -pads, -sampler, -midi, -sounds, -autoplay, -padplay, -editor, -creative, -steps s16|bars2|fine, -mixer, -fx, -importPath <Ordner>
             let a = ProcessInfo.processInfo.arguments
             if a.contains("-play") { tw.screen = .play }
             if a.contains("-sounds") { tw.screen = .sounds }
+            if a.contains("-pads") { tw.screen = .pads }
+            if a.contains("-sampler") { tw.screen = .sampler }
+            if a.contains("-midi") { tw.screen = .midi }
+            if a.contains("-midiKeys") { tw.midi.layout = .keys }
             try? await Task.sleep(for: .seconds(1.5))
             if a.contains("-autoplay") { tw.start() }
             if a.contains("-editor") { tw.screen = .play; tw.openEditor(nil); tw.addRow() }
+            if let i = a.firstIndex(of: "-steps"), i + 1 < a.count, let m = StepMode(rawValue: a[i + 1]) { tw.setStepMode(m); tw.pads.setMode(m) }
+            if a.contains("-creative") { tw.openCreative() }
+            if a.contains("-padplay") { tw.pads.start() }
+            if a.contains("-samplerDemo"), let e = tw.library?.entries("chords").first {
+                tw.screen = .sampler; tw.sampler.load(src: "sample|chords|\(e.name)", audition: false); tw.sampler.down = [12, 16, 19]
+            }
             if a.contains("-mixer") { tw.debugTab = 1 }
             if a.contains("-fx") { tw.debugTab = 2 }
             if let i = a.firstIndex(of: "-importPath"), i + 1 < a.count {
@@ -120,7 +141,7 @@ struct TopBar: View {
                     .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.line, style: StrokeStyle(lineWidth: 1, dash: [4, 3])))
             }
             .buttonStyle(.plain).padding(.leading, -8)
-            .accessibilityLabel("Eigenen Groove bauen")
+            .accessibilityLabel("Creative Machine: eigenen Groove bauen")
             Spacer(minLength: 0)
             LCD {
                 LCDField(label: "Phrase", value: String(format: "%02d", tw.playing ? tw.vis.phrase : tw.phrase))
@@ -228,8 +249,9 @@ struct ArrangeColumn: View {
     @Environment(Taktwerk.self) private var tw
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            SectionLabel("Arrangement · 16 Takte") {
+            SectionLabel(tw.mode == .bars2 ? "Arrangement · 16 × 2 Takte" : "Arrangement · 16 Takte") {
                 HStack(spacing: 6) {
+                    StepModeMenu(mode: tw.mode, height: 26) { tw.setStepMode($0) }.frame(width: 150)
                     MiniButton(title: "Kette würfeln") { tw.reroll() }
                     MiniButton(title: "Sperren lösen") { tw.unlock() }
                 }
@@ -265,7 +287,7 @@ struct ChainView: View {
                     .overlay(alignment: .bottomLeading) {
                         if now {
                             GeometryReader { g in
-                                Rectangle().fill(Color.dark.opacity(0.5)).frame(width: g.size.width * CGFloat(tw.vis.step + 1) / 16, height: 3)
+                                Rectangle().fill(Color.dark.opacity(0.5)).frame(width: g.size.width * CGFloat(tw.vis.step + 1) / CGFloat(tw.mode.count), height: 3)
                                     .frame(maxHeight: .infinity, alignment: .bottom)
                             }
                             .clipShape(RoundedRectangle(cornerRadius: 7))
@@ -304,19 +326,15 @@ struct StepGrid: View {
         let tracks = TRACKS + tw.rows
         let pat = tw.parts[part] ?? [:]
         let head = tw.playing && !tw.vis.editing ? tw.vis.step : -1
+        let m = tw.mode, gap: CGFloat = m.count > 16 ? 2 : 4
         VStack(spacing: 4) {
-            HStack(spacing: 4) {
-                Color.clear.frame(width: 78, height: 12)
-                ForEach(0..<16, id: \.self) { i in
-                    Text(i % 4 == 0 ? "\(i / 4 + 1)" : "·").font(.mono(9)).foregroundStyle(i % 4 == 0 ? Color.muted : Color.dim).frame(maxWidth: .infinity)
-                }
-            }
+            StepRuler(mode: m, labelWidth: 78, gap: gap)
             ForEach(Array(tracks.enumerated()), id: \.element.id) { ri, t in
-                HStack(spacing: 4) {
+                HStack(spacing: gap) {
                     TrackLabel(track: t, muted: tw.mutes.contains(t.id), selected: false, width: 78) { tw.toggleMute(t.id) }
-                    ForEach(0..<16, id: \.self) { i in
+                    ForEach(0..<m.count, id: \.self) { i in
                         let v = pat[t.id]?[i] ?? 0
-                        StepCell(v: v, hex: part.hex, quarter: (i / 4) % 2 == 1, head: head == i,
+                        StepCell(v: v, hex: part.hex, quarter: m.shaded(i), head: head == i,
                                  hit: head == i && ri < tw.vis.hits.count && tw.vis.hits[ri])
                             .onTapGesture { tw.toggleCell(part, t.id, i) }
                             .accessibilityLabel("\(t.name), Schritt \(i + 1)\(v > 0 ? ", an" : "")")
@@ -327,6 +345,22 @@ struct StepGrid: View {
             }
         }
         .frame(maxHeight: .infinity)
+    }
+}
+
+/// Zählzeiten über einem Step-Raster
+struct StepRuler: View {
+    let mode: StepMode
+    let labelWidth: CGFloat
+    let gap: CGFloat
+    var body: some View {
+        HStack(spacing: gap) {
+            Color.clear.frame(width: labelWidth, height: 12)
+            ForEach(0..<mode.count, id: \.self) { i in
+                Text(mode.ruler(i)).font(.mono(9)).foregroundStyle(i % mode.perBeat == 0 ? Color.muted : Color.dim)
+                    .lineLimit(1).fixedSize().frame(maxWidth: .infinity)
+            }
+        }
     }
 }
 
@@ -595,5 +629,30 @@ struct PadStyle: ButtonStyle {
             .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color(hex: 0x303744)))
             .background(RoundedRectangle(cornerRadius: 14).fill(Color(hex: 0x0e1015)).offset(y: down ? 1 : 3))
             .offset(y: down ? 2 : 0)
+    }
+}
+
+/// Hinweis, wenn der Ton über Bluetooth läuft: die Verzögerung kommt dann vom Kopfhörer
+struct LatencyBadge: View {
+    @Environment(Taktwerk.self) private var tw
+    var body: some View {
+        if tw.wirelessOut {
+            Label("Bluetooth-Verzögerung", systemImage: "headphones")
+                .font(.ui(11)).foregroundStyle(Color.amber).lineLimit(1)
+                .padding(.horizontal, 10).frame(height: 30)
+                .background(RoundedRectangle(cornerRadius: 8).fill(Color.lcdBg))
+                .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.amber.opacity(0.4)))
+                .accessibilityLabel("Ton läuft über Bluetooth, dadurch kommt er verzögert. Mit Lautsprecher oder Kabel ist es direkter.")
+        }
+    }
+}
+
+extension View {
+    /// Für Bildschirme zum Spielen: Berührungen am unteren Rand sofort an die App geben
+    /// statt erst abzuwarten, ob es eine System-Wischgeste wird. Audio vorwärmen.
+    func instrumentScreen(_ tw: Taktwerk) -> some View {
+        self.defersSystemGestures(on: .bottom)
+            .persistentSystemOverlays(.hidden)
+            .onAppear { tw.warmUp() }
     }
 }
