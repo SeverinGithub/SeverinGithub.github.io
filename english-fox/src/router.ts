@@ -7,7 +7,7 @@ export function go(path: string) {
 
 export function useRoute() {
   const read = () => {
-    const raw = window.location.hash.replace(/^#/, '') || '/learn'
+    const raw = window.location.hash.replace(/^#/, '') || '/home'
     const [pathAndQuery, anchor] = raw.split('#')
     const [path, query = ''] = pathAndQuery.split('?')
     return { path, parts: path.split('/').filter(Boolean), query: new URLSearchParams(query), anchor }

@@ -26,7 +26,7 @@
   {
    "id": "L13-E1",
    "type": "write",
-   "title": "Make a sentence and fill in a suitable signal word.",
+   "title": "Make a sentence and fill in a suitable signal word.", "task": "Schreib aus dem Satz zwei Sätze: im present perfect (Ergebnis, z. B. mit just, already) und im present perfect progressive (Dauer, z. B. mit for, since, all day).",
    "fields": [
     "present perfect",
     "present perfect progressive"
@@ -57,7 +57,7 @@
   {
    "id": "L13-E2",
    "type": "gap_fill",
-   "title": "Present perfect or present perfect progressive?",
+   "title": "Present perfect or present perfect progressive?", "task": "Entscheide: Zählt das Ergebnis → present perfect (have/has + 3. Form). Geht es um die Dauer einer Tätigkeit → present perfect progressive (have/has been + -ing).",
    "items": [
     {
      "id": "L13-E2-1",
@@ -124,7 +124,7 @@
   {
    "id": "L13-E3",
    "type": "write",
-   "title": "Rewrite the sentences (present perfect <-> present perfect progressive).",
+   "title": "Rewrite the sentences (present perfect <-> present perfect progressive).", "task": "Schreib den Satz in der jeweils anderen Zeitform: aus present perfect wird present perfect progressive und umgekehrt.",
    "items": [
     {
      "id": "L13-E3-1",
@@ -156,7 +156,7 @@
    "id": "L13-E4",
    "type": "gap_fill",
    "cards": true,
-   "title": "Present perfect or present perfect progressive?",
+   "title": "Present perfect or present perfect progressive?", "task": "Das Verb steht über jeder Karte. Entscheide, ob das Ergebnis (present perfect) oder die Dauer (present perfect progressive) gemeint ist, und setze die passende Form ein.",
    "items": [
     {
      "id": "L13-E4-1",

@@ -1,4 +1,5 @@
-import type { AttemptLog, LessonProgress, Mistake } from '../store'
+import type { AttemptLog, LessonProgress, Mistake, VocabProgress } from '../store'
+import { vocabLevel } from '../lib/vocab'
 import { lessons, units } from '../content'
 import { theme } from './theme'
 
@@ -10,6 +11,7 @@ export interface BadgeState {
   mistakes: Record<string, Mistake>
   streak: { current: number; longest: number }
   xp: number
+  vocab: VocabProgress
 }
 
 export interface Badge {
@@ -35,6 +37,10 @@ export const badges: Badge[] = [
   { id: 'streak30', icon: '🏆', title: 'Dauerläufer', desc: '30 Tage in Folge geübt', done: (s) => s.streak.longest >= 30 },
   { id: 'practice5', icon: '🔧', title: 'Mechaniker', desc: '5 Fehlertrainings gemacht', done: (s) => s.attempts.filter((a) => a.practice).length >= 5 },
   { id: 'fixed10', icon: '🛠️', title: 'Alles repariert', desc: '10 Fehler endgültig erledigt', done: (s) => Object.values(s.mistakes).filter((m) => m.resolved).length >= 10 },
+  { id: 'vocab1', icon: '🃏', title: 'Wortsammler', desc: 'Vokabel-Level 1 erreicht', done: (s) => vocabLevel(s.vocab.correct).level >= 1 },
+  { id: 'vocab5', icon: '📚', title: 'Wortschatz-Profi', desc: 'Vokabel-Level 5 erreicht', done: (s) => vocabLevel(s.vocab.correct).level >= 5 },
+  { id: 'vocab10', icon: '🧠', title: 'Wandelndes Wörterbuch', desc: 'Vokabel-Level 10 erreicht', done: (s) => vocabLevel(s.vocab.correct).level >= 10 },
+  { id: 'vocab_perfect', icon: '🎯', title: 'Volltreffer', desc: 'Eine Vokabelrunde ohne Fehler', done: () => false },
   ...units.map((u): Badge => ({ id: `unit${u.id}`, icon: '🚩', title: `${theme.unit} ${u.title}`, desc: `Alle Lektionen im ${theme.unit} ${u.title} mit 2 Sternen`, done: (s) => unitDone(s, u.id) })),
   { id: 'all', icon: '🏎️', title: 'Ziellinie', desc: 'Alle Lektionen mit 2 Sternen', done: (s) => stars(s, 2).length === lessons.length },
   { id: 'all3', icon: '👑', title: 'Weltmeister', desc: 'Alle Lektionen mit 3 Sternen', done: (s) => stars(s, 3).length === lessons.length },

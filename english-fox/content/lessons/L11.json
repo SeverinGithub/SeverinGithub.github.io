@@ -28,7 +28,7 @@
   {
    "id": "L11-E1",
    "type": "write",
-   "title": "Make a sentence and fill in a suitable signal word.",
+   "title": "Make a sentence and fill in a suitable signal word.", "task": "Schreib aus dem Satz zwei Sätze: im simple past und im present perfect – jeweils mit einem passenden Signalwort (z. B. yesterday bzw. already, just, never).",
    "fields": [
     "simple past",
     "present perfect"
@@ -59,7 +59,7 @@
   {
    "id": "L11-E2",
    "type": "gap_fill",
-   "title": "Fill in the blanks with the given words.",
+   "title": "Fill in the blanks with the given words.", "task": "Setze die Wörter aus dem Kasten passend ein. Jedes Wort passt nur einmal, und manche Wörter sind Fallen.",
    "wordbox": [
     "yesterday",
     "already",
@@ -154,7 +154,7 @@
   {
    "id": "L11-E3",
    "type": "write",
-   "title": "Rewrite the sentences.",
+   "title": "Rewrite the sentences.", "task": "Schreib den Satz mit dem Signalwort aus der Klammer neu. Das Signalwort entscheidet die Zeitform: yesterday/ago → simple past, yet/already/just → present perfect.",
    "items": [
     {
      "id": "L11-E3-1",
@@ -185,7 +185,7 @@
   {
    "id": "L11-E4",
    "type": "multiple_choice",
-   "title": "Highlight the correct possibility.",
+   "title": "Highlight the correct possibility.", "task": "Wähle die richtige Form: Ist die Handlung abgeschlossen mit Zeitpunkt in der Vergangenheit → simple past. Dauert sie bis jetzt an oder zählt das Ergebnis → present perfect.",
    "items": [
     {
      "id": "L11-E4-1",

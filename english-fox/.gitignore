@@ -4,3 +4,4 @@ dist
 .env.local
 supabase/functions/_shared
 tsconfig.tsbuildinfo
+dist-solutions

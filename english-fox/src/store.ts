@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { scoring } from './config/scoring'
 import { badges as allBadges } from './config/achievements'
+import { vocabConfig, vocabLevel, type WordStat } from './lib/vocab'
 
 export interface LessonProgress {
   bestStars: number
@@ -56,17 +57,33 @@ interface State {
   streak: { current: number; longest: number; lastActive?: string }
   daily: { date: string; xp: number }
   chests: number[]
+  vocab: VocabProgress
+  activity: Record<string, number> // XP per day (YYYY-MM-DD)
   freezes: number // streak freezes in stock
   badges: string[] // earned badge ids
   settings: Settings
   onboarded: boolean
   finishAttempt: (a: AttemptLog, mistakes: Omit<Mistake, 'dueAt' | 'stage' | 'resolved' | 'lastSeen'>[], solved: string[]) => FinishInfo
   openChest: (unit: number) => void
+  finishVocab: (round: { id: string; ok: boolean }[]) => VocabFinishInfo
   buyFreeze: () => boolean
   syncBadges: () => void
   updateSettings: (s: Partial<Settings>) => void
   setOnboarded: () => void
   reset: () => void
+}
+
+export interface VocabProgress {
+  correct: number
+  answered: number
+  rounds: number
+  words: Record<string, WordStat>
+}
+
+export interface VocabFinishInfo extends Omit<FinishInfo, 'newBest'> {
+  xp: number
+  levelBefore: number
+  levelAfter: number
 }
 
 export interface FinishInfo {
@@ -91,6 +108,8 @@ const initial = {
   chests: [],
   freezes: 0,
   badges: [] as string[],
+  vocab: { correct: 0, answered: 0, rounds: 0, words: {} } as VocabProgress,
+  activity: {} as Record<string, number>,
   onboarded: false,
   settings: {
     inputMode: 'auto',
@@ -122,23 +141,7 @@ export const useStore = create<State>()(
                 completedAt: a.finishedAt,
               },
             }
-        // streak: one active day in a row; missed days are bridged by streak freezes if there are enough
-        const d = today()
-        let streak = s.streak
-        let freezes = s.freezes
-        let freezesUsed = 0
-        if (streak.lastActive !== d) {
-          const missed = streak.lastActive ? daysSince(streak.lastActive) - 1 : Infinity
-          let current = 1
-          if (missed === 0) current = streak.current + 1
-          else if (missed > 0 && missed <= freezes && streak.current > 0) {
-            freezesUsed = missed
-            freezes -= missed
-            current = streak.current + 1
-          }
-          streak = { current, longest: Math.max(streak.longest, current), lastActive: d }
-        }
-        const daily = s.daily.date === d ? { date: d, xp: s.daily.xp + a.xp } : { date: d, xp: a.xp }
+        const { streak, freezes, freezesUsed, daily, activity } = dayActivity(s, a.xp)
         const gainedStars = a.practice ? 0 : Math.max(0, a.stars - (prev?.bestStars ?? 0))
         // mistakes: wrong fields come in, fields answered right in practice move up a stage
         const mistakes = { ...s.mistakes }
@@ -153,7 +156,7 @@ export const useStore = create<State>()(
         }
         const attempts = [a, ...s.attempts].slice(0, 300)
         const xp = s.xp + a.xp
-        const newBadges = allBadges.filter((b) => !s.badges.includes(b.id) && b.done({ progress, attempts, mistakes, streak, xp })).map((b) => b.id)
+        const newBadges = allBadges.filter((b) => !s.badges.includes(b.id) && b.done({ progress, attempts, mistakes, streak, xp, vocab: s.vocab })).map((b) => b.id)
         set({
           progress,
           attempts,
@@ -164,8 +167,27 @@ export const useStore = create<State>()(
           freezes,
           badges: [...s.badges, ...newBadges],
           daily,
+          activity,
         })
         return { newBest, newBadges, freezesUsed }
+      },
+      finishVocab: (round) => {
+        const s = get()
+        const now = new Date().toISOString()
+        const right = round.filter((r) => r.ok).length
+        const xpGain = vocabConfig.xpPerRound + right * vocabConfig.xpPerCorrect
+        const words = { ...s.vocab.words }
+        for (const r of round) {
+          const w = words[r.id] ?? { right: 0, wrong: 0 }
+          words[r.id] = { right: w.right + (r.ok ? 1 : 0), wrong: w.wrong + (r.ok ? 0 : 1), last: now }
+        }
+        const vocab = { correct: s.vocab.correct + right, answered: s.vocab.answered + round.length, rounds: s.vocab.rounds + 1, words }
+        const { streak, freezes, freezesUsed, daily, activity } = dayActivity(s, xpGain)
+        const xp = s.xp + xpGain
+        const newBadges = allBadges.filter((b) => !s.badges.includes(b.id) && b.done({ ...s, streak, xp, vocab })).map((b) => b.id)
+        if (round.length >= vocabConfig.perRound && right === round.length && !s.badges.includes('vocab_perfect')) newBadges.push('vocab_perfect')
+        set({ vocab, streak, freezes, daily, activity, xp, badges: [...s.badges, ...newBadges], gems: s.gems + newBadges.length * scoring.badgeGems })
+        return { xp: xpGain, newBadges, freezesUsed, levelBefore: vocabLevel(s.vocab.correct).level, levelAfter: vocabLevel(vocab.correct).level }
       },
       buyFreeze: () => {
         const s = get()
@@ -187,6 +209,28 @@ export const useStore = create<State>()(
     { name: 'english-fox', version: 1 },
   ),
 )
+
+// One active day: streak (missed days bridged by streak freezes if there are enough), daily goal, activity log.
+function dayActivity(s: Pick<State, 'streak' | 'freezes' | 'daily' | 'activity'>, xp: number) {
+  const d = today()
+  let streak = s.streak
+  let freezes = s.freezes
+  let freezesUsed = 0
+  if (streak.lastActive !== d) {
+    const missed = streak.lastActive ? daysSince(streak.lastActive) - 1 : Infinity
+    let current = 1
+    if (missed === 0) current = streak.current + 1
+    else if (missed > 0 && missed <= freezes && streak.current > 0) {
+      freezesUsed = missed
+      freezes -= missed
+      current = streak.current + 1
+    }
+    streak = { current, longest: Math.max(streak.longest, current), lastActive: d }
+  }
+  const daily = s.daily.date === d ? { date: d, xp: s.daily.xp + xp } : { date: d, xp }
+  const activity = { ...s.activity, [d]: (s.activity?.[d] ?? 0) + xp }
+  return { streak, freezes, freezesUsed, daily, activity }
+}
 
 export function isUnlocked(order: string[], lessonId: string, progress: Record<string, LessonProgress>): boolean {
   const i = order.indexOf(lessonId)

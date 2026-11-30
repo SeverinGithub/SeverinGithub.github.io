@@ -26,7 +26,7 @@
   {
    "id": "L10-E1",
    "type": "write",
-   "title": "Make sentences. Ask for the underlined part if possible.",
+   "title": "Make sentences. Ask for the underlined part if possible.", "task": "Bilde aus den Wörtern einen Satz im present perfect (have/has + 3. Form) in der angegebenen Form: + = bejaht, − = verneint, ? = Frage. Ist etwas unterstrichen, frag danach.",
    "items": [
     {
      "id": "L10-E1-1",
@@ -65,7 +65,7 @@
   {
    "id": "L10-E2",
    "type": "gap_fill",
-   "title": "Fill in the verb and the signal word.",
+   "title": "Fill in the verb and the signal word.", "task": "Setze das Verb im present perfect ein (have/has + 3. Form) und bau das Signalwort aus der Klammer an die richtige Stelle ein. Beispiel: Our cat has just caught a mouse.",
    "items": [
     {
      "id": "L10-E2-1",
@@ -108,7 +108,7 @@
   {
    "id": "L10-E3",
    "type": "error_correction",
-   "title": "Find the mistakes and correct.",
+   "title": "Find the mistakes and correct.", "task": "Tippe die falschen Wörter an und schreib den Satz richtig im present perfect. Typische Fehler: have statt has oder eine falsche 3. Form.",
    "items": [
     {
      "id": "L10-E3-1",
@@ -155,7 +155,7 @@
   {
    "id": "L10-E4",
    "type": "table",
-   "title": "Fill in the 3rd verb form.",
+   "title": "Fill in the 3rd verb form.", "task": "Schreib die 3. Form (past participle) des Verbs. Regelmäßig: -ed, unregelmäßig: aus der Verbliste (z. B. go → gone).",
    "columns": [
     "3rd form"
    ],

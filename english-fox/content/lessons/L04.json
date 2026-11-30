@@ -10,13 +10,13 @@
     "notes": ["will = werden · want to = wollen"]
   },
   "exercises": [
-    { "id": "L04-E1", "type": "write", "title": "Translate the following sentences, please.", "hint": "will = werden · want to = wollen", "items": [
+    { "id": "L04-E1", "type": "write", "title": "Translate the following sentences, please.", "task": "Übersetze den deutschen Satz ins Englische mit will + Grundform. Vorsicht: „wird“ heißt will, „will“ (wollen) heißt want to.", "hint": "will = werden · want to = wollen", "items": [
       { "id": "L04-E1-1", "prompt": "Kevin wird auf den Baum klettern." },
       { "id": "L04-E1-2", "prompt": "Kevin will auf den Baum klettern." },
       { "id": "L04-E1-3", "prompt": "Die Kinder werden einen Eistee trinken." },
       { "id": "L04-E1-4", "prompt": "Die Kinder wollen einen Eistee trinken." }
     ]},
-    { "id": "L04-E2", "type": "error_correction", "noError": true, "title": "Find and correct mistakes, if possible.", "items": [
+    { "id": "L04-E2", "type": "error_correction", "noError": true, "title": "Find and correct mistakes, if possible.", "task": "Prüfe jeden Satz im will future. Ist ein Fehler drin, tippe ihn an und schreib den Satz richtig. Ist der Satz schon richtig, wähle „Kein Fehler“.", "items": [
       { "id": "L04-E2-1", "text": "I'll have a word with you." },
       { "id": "L04-E2-2", "text": "We wont spend money on trash." },
       { "id": "L04-E2-3", "text": "Will Julie arrives in London at 10 o'clock?" },
@@ -29,7 +29,7 @@
       { "id": "L04-E2-10", "text": "Wil Willy sent an e-mail?" },
       { "id": "L04-E2-11", "text": "Little John will build a sand castle at the beach." }
     ]},
-    { "id": "L04-E3", "type": "write", "title": "Put the following sentences into their positive, negative and question forms, please. (Ask for the underlined part, if possible.)", "items": [
+    { "id": "L04-E3", "type": "write", "title": "Put the following sentences into their positive, negative and question forms, please. (Ask for the underlined part, if possible.)", "task": "Schreib den Satz in den Formen, die angegeben sind: + = bejaht, − = verneint (won't), ? = Frage (Will …?). Ist etwas unterstrichen, frag mit einem Fragewort genau danach.", "items": [
       { "id": "L04-E3-1", "prompt": "I will buy a new dress tomorrow.", "fields": ["−", "?"] },
       { "id": "L04-E3-2", "prompt": "Harry won't help Mum [[in the garden]].", "fields": ["+", "?"] },
       { "id": "L04-E3-3", "prompt": "Will we work hard this year?", "fields": ["−", "+"] },
@@ -38,7 +38,7 @@
       { "id": "L04-E3-6", "prompt": "My parents will go to bed [[because they are tired]].", "fields": ["−", "?"] },
       { "id": "L04-E3-7", "prompt": "Will the sun shine tomorrow?", "fields": ["+", "−"] }
     ]},
-    { "id": "L04-E4", "type": "write", "inline": true, "title": "What will happen when you finish school?", "hint": "Schreib eigene Ideen – bewertet wird nur die Grammatik.", "items": [
+    { "id": "L04-E4", "type": "write", "inline": true, "title": "What will happen when you finish school?", "task": "Was wird passieren, wenn du mit der Schule fertig bist? Schreib zu jedem Satzanfang eine eigene Idee mit will + Grundform. Bewertet wird nur die Grammatik.", "hint": "Schreib eigene Ideen – bewertet wird nur die Grammatik.", "items": [
       { "id": "L04-E4-1", "prompt": "I" },
       { "id": "L04-E4-2", "prompt": "My teachers" },
       { "id": "L04-E4-3", "prompt": "My classmates" },

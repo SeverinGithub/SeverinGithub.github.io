@@ -19,7 +19,7 @@
   {
    "id": "L15-E1",
    "type": "write",
-   "title": "Make a sentence and fill in a suitable signal word.",
+   "title": "Make a sentence and fill in a suitable signal word.", "task": "Schreib aus dem Satz zwei Sätze: im past perfect (had + 3. Form) und im simple past (2. Form) – jeweils mit einem passenden Signalwort (z. B. before/after bzw. yesterday).",
    "fields": [
     "past perfect",
     "simple past"
@@ -45,7 +45,7 @@
     "pizza",
     "tv"
    ],
-   "title": "Look at Josh's day. What had he done?",
+   "title": "Look at Josh's day. What had he done?", "task": "Schau dir Joshs Tag auf der Zeitleiste an. Was früher passiert war, kommt ins past perfect (had + 3. Form), was danach geschah ins simple past. Die letzten Sätze schreibst du selbst.",
    "items": [
     {
      "id": "L15-E2-1",
@@ -88,7 +88,7 @@
   {
    "id": "L15-E3",
    "type": "gap_fill",
-   "title": "Fill in the simple past and the past perfect.",
+   "title": "Fill in the simple past and the past perfect.", "task": "Pro Satz brauchst du beide Zeitformen: Was zuerst passiert war → past perfect (had + 3. Form), was danach geschah → simple past.",
    "items": [
     {
      "id": "L15-E3-1",
@@ -115,7 +115,7 @@
   {
    "id": "L15-E4",
    "type": "write",
-   "title": "Connect the 2 sentences using the words in brackets.",
+   "title": "Connect the 2 sentences using the words in brackets.", "task": "Verbinde die beiden Sätze zu einem mit dem Wort in Klammern. Was zuerst passiert war, kommt ins past perfect, das andere ins simple past. Beispiel: Before the robber escaped, he had broken into the house.",
    "items": [
     {
      "id": "L15-E4-1",

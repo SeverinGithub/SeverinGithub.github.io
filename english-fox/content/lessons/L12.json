@@ -22,7 +22,7 @@
   {
    "id": "L12-E1",
    "type": "multiple_choice",
-   "title": "Multiple choice. Highlight the correct one.",
+   "title": "Multiple choice. Highlight the correct one.", "task": "Wähle die Antwort, die ein richtiges present perfect progressive ist: have/has + been + Verb mit -ing.",
    "items": [
     {
      "id": "L12-E1-1",
@@ -89,7 +89,7 @@
   {
    "id": "L12-E2",
    "type": "write",
-   "title": "Make questions.",
+   "title": "Make questions.", "task": "Bilde aus den Wörtern eine Frage im present perfect progressive: (Fragewort) + have/has + Subjekt + been + -ing. Beispiel: How long have you been watching TV?",
    "items": [
     {
      "id": "L12-E2-1",
@@ -108,7 +108,7 @@
   {
    "id": "L12-E3",
    "type": "word_order",
-   "title": "Find the correct word order.",
+   "title": "Find the correct word order.", "task": "Bring die Wörter in die richtige Reihenfolge, sodass ein Satz im present perfect progressive entsteht. Zieh die Wörter in die Zeile oder tippe sie nacheinander an.",
    "items": [
     {
      "id": "L12-E3-1",
@@ -186,7 +186,7 @@
   {
    "id": "L12-E4",
    "type": "error_correction",
-   "title": "Correct the mistakes.",
+   "title": "Correct the mistakes.", "task": "Tippe die falschen Wörter an und schreib den Satz richtig. Achte auf have/has, been und die Schreibweise der -ing-Form (take → taking).",
    "items": [
     {
      "id": "L12-E4-1",

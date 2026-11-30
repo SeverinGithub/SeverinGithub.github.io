@@ -239,6 +239,7 @@ export function LessonRunner({ lesson, sol, practice, nextLessonId }: Props) {
           <Ctx.Provider value={ctx}>
             <section className={`sheet ${phase === 'checking' ? 'sheet-busy' : ''}`}>
               <h2 className="task-title">{ex.title}</h2>
+              {ex.task && <p className="task-text">{ex.task}</p>}
               {sc && (
                 <div className={`ex-score ${sc.total / sc.count >= 0.7 ? 'good' : 'meh'}`}>
                   <Mascot mood={sc.total / sc.count >= 0.9 ? 'happy' : sc.total / sc.count >= 0.5 ? 'neutral' : 'sad'} size={54} />

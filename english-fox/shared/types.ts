@@ -45,6 +45,7 @@ export interface Exercise {
   id: string
   type: ExerciseType
   title: string
+  task?: string // German instruction: what exactly is asked
   hint?: string
   items: Item[]
   fields?: string[] // write: column labels for all items (sentence pairs)

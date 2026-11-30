@@ -8,14 +8,14 @@
     "signal_words": ["probably", "I think", "I suppose", "I guess", "tomorrow", "next week", "in 2050"]
   },
   "exercises": [
-    { "id": "L06-E1", "type": "write", "title": "Make a sentence.", "fields": ["will future", "going to future"], "items": [
+    { "id": "L06-E1", "type": "write", "title": "Make a sentence.", "task": "Schreib aus dem Satz zwei Sätze: einen im will future (will + Grundform) und einen im going to future (am/is/are going to + Grundform).", "fields": ["will future", "going to future"], "items": [
       { "id": "L06-E1-1", "prompt": "He (buy) some lemonade." },
       { "id": "L06-E1-2", "prompt": "Susan and Harry (talk) about their problems." },
       { "id": "L06-E1-3", "prompt": "I (feed) the ducks." },
       { "id": "L06-E1-4", "prompt": "The animals (be) in the cage." },
       { "id": "L06-E1-5", "prompt": "Damian (listen) to the teacher." }
     ]},
-    { "id": "L06-E2", "type": "gap_fill", "cards": true, "title": "will or going to? Fill in the right form.", "items": [
+    { "id": "L06-E2", "type": "gap_fill", "cards": true, "title": "will or going to? Fill in the right form.", "task": "Entscheide: Ist es ein fester Plan oder sieht man es schon kommen → going to. Ist es eine Vermutung, ein spontaner Entschluss oder ein Versprechen → will. Setze die richtige Form ein.", "items": [
       { "id": "L06-E2-1", "text": "Look! The sun is shining. I {} (go) to the lake today." },
       { "id": "L06-E2-2", "text": "I think this girl {} (be) a star in the next few years." },
       { "id": "L06-E2-3", "text": "{} you {} (book) our campsite tomorrow?" },

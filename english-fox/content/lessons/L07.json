@@ -9,7 +9,7 @@
     "signal_words": ["last year", "ago", "yesterday", "in 1982"]
   },
   "exercises": [
-    { "id": "L07-E1", "type": "table", "title": "Regular or irregular verb (2nd form)?", "columns": ["2nd form"], "irregularLink": true, "items": [
+    { "id": "L07-E1", "type": "table", "title": "Regular or irregular verb (2nd form)?", "task": "Schreib die 2. Form (simple past) des Verbs. Regelmäßige Verben bekommen -ed, unregelmäßige musst du kennen – die Liste der unregelmäßigen Verben hilft dir.", "columns": ["2nd form"], "irregularLink": true, "items": [
       { "id": "L07-E1-1", "prompt": "pay" }, { "id": "L07-E1-2", "prompt": "turn" }, { "id": "L07-E1-3", "prompt": "pass" }, { "id": "L07-E1-4", "prompt": "take" },
       { "id": "L07-E1-5", "prompt": "cut" }, { "id": "L07-E1-6", "prompt": "keep" }, { "id": "L07-E1-7", "prompt": "stand" }, { "id": "L07-E1-8", "prompt": "sit" },
       { "id": "L07-E1-9", "prompt": "buy" }, { "id": "L07-E1-10", "prompt": "look" }, { "id": "L07-E1-11", "prompt": "throw" }, { "id": "L07-E1-12", "prompt": "watch" },
@@ -18,7 +18,7 @@
       { "id": "L07-E1-21", "prompt": "eat" }, { "id": "L07-E1-22", "prompt": "decide" }, { "id": "L07-E1-23", "prompt": "teach" }, { "id": "L07-E1-24", "prompt": "win" },
       { "id": "L07-E1-25", "prompt": "leave" }, { "id": "L07-E1-26", "prompt": "push" }
     ]},
-    { "id": "L07-E2", "type": "multiple_choice", "title": "Highlight the correct possibility, please.", "items": [
+    { "id": "L07-E2", "type": "multiple_choice", "title": "Highlight the correct possibility, please.", "task": "Wähle die richtige simple-past-Form. Achte auf Verneinung (didn't + Grundform) und Fragen (Did … + Grundform).", "items": [
       { "id": "L07-E2-1", "text": "We ___ loudly.", "options": ["don't laugh", "laughed", "laught", "didn't laughed"] },
       { "id": "L07-E2-2", "text": "Paul and Anna ___ their parents.", "options": ["didn't help", "hope", "didn't helped"] },
       { "id": "L07-E2-3", "text": "I ___ an old farm last week.", "options": ["didn't visited", "visit", "visited", "vought"] },
@@ -28,7 +28,7 @@
       { "id": "L07-E2-7", "text": "___ the students ___ questions?", "options": ["Did/asked", "Did/ask", "Asked"] },
       { "id": "L07-E2-8", "text": "My cousin Ben ___ a party.", "options": ["planed", "planned", "plought", "did plan"] }
     ]},
-    { "id": "L07-E3", "type": "gap_fill", "signal": true, "wordbox": ["invite", "happen", "not forget", "spend", "sell", "deliver", "wash", "phone", "teach"], "title": "Fill in a word from the box and circle signal words.", "items": [
+    { "id": "L07-E3", "type": "gap_fill", "signal": true, "wordbox": ["invite", "happen", "not forget", "spend", "sell", "deliver", "wash", "phone", "teach"], "title": "Fill in a word from the box and circle signal words.", "task": "Wähle ein passendes Verb aus dem Kasten und setze es im simple past in die Lücke. Markiere außerdem die Signalwörter (z. B. yesterday, last week, ago).", "items": [
       { "id": "L07-E3-1", "text": "Tim {} his homework." },
       { "id": "L07-E3-2", "text": "Something strange {} yesterday." },
       { "id": "L07-E3-3", "text": "{} Mum {} her car last week?" },
@@ -39,7 +39,7 @@
       { "id": "L07-E3-8", "text": "Ms Potter {} English in 2010." },
       { "id": "L07-E3-9", "text": "You {} too much money on sweets yesterday." }
     ]},
-    { "id": "L07-E4", "type": "gap_fill", "title": "Fill in the correct forms of be:", "items": [
+    { "id": "L07-E4", "type": "gap_fill", "title": "Fill in the correct forms of be:", "task": "Setze die richtige simple-past-Form von be ein: was (I, he, she, it) oder were (you, we, they) – bei Verneinung wasn't/weren't.", "items": [
       { "id": "L07-E4-1", "text": "I {} very happy, when I saw my new car." },
       { "id": "L07-E4-2", "text": "Peter and Cloe {} in front of the supermarket." },
       { "id": "L07-E4-3", "text": "We {} really sad, when our dog died." },

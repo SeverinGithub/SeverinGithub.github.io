@@ -10,7 +10,7 @@
     "notes": ["forget, hate, like, love, know, see, understand, remember, want, wish, … haben keine progressive-Form!", "Bildbeschreibungen sind immer im present progressive!"]
   },
   "exercises": [
-    { "id": "L02-E1", "type": "gap_fill", "title": "Fill in the gaps, please.", "items": [
+    { "id": "L02-E1", "type": "gap_fill", "title": "Fill in the gaps, please.", "task": "Setze das Verb in Klammern im present progressive ein: am/is/are + Verb mit -ing. Beispiel: Sandra is going to the park.", "items": [
       { "id": "L02-E1-1", "text": "Sandra {} (go) to the park." },
       { "id": "L02-E1-2", "text": "I {} (not/eat) pizza." },
       { "id": "L02-E1-3", "text": "We {} (have) breakfast." },
@@ -23,7 +23,7 @@
       { "id": "L02-E1-10", "text": "Someone {} (knock) at the door." },
       { "id": "L02-E1-11", "text": "{} the students {} (read) books?" }
     ]},
-    { "id": "L02-E2", "type": "write", "title": "Rewrite the sentences in the present progressive form, please.", "items": [
+    { "id": "L02-E2", "type": "write", "title": "Rewrite the sentences in the present progressive form, please.", "task": "Schreib den Satz im present progressive: am/is/are + Verb mit -ing. Beispiel: I wear trousers. → I am wearing trousers.", "items": [
       { "id": "L02-E2-1", "prompt": "I wear trousers." },
       { "id": "L02-E2-2", "prompt": "Ben doesn't go shopping." },
       { "id": "L02-E2-3", "prompt": "Do the cats catch mice?" },
@@ -32,9 +32,9 @@
       { "id": "L02-E2-6", "prompt": "I tidy up my room." },
       { "id": "L02-E2-7", "prompt": "Do we do our homework?" }
     ]},
-    { "id": "L02-E3", "type": "picture", "title": "What are the people doing?", "image": "park", "lines": 9,
+    { "id": "L02-E3", "type": "picture", "title": "What are the people doing?", "task": "Schau dir das Bild an und schreib auf, was die Leute gerade tun – ein Satz pro Zeile, immer im present progressive. Beispiel: A man is riding a bike.", "image": "park", "lines": 9,
       "hint": "Bildbeschreibungen sind immer im present progressive!" },
-    { "id": "L02-E4", "type": "table", "title": "What's the -ing form of the verbs?", "columns": [""], "items": [
+    { "id": "L02-E4", "type": "table", "title": "What's the -ing form of the verbs?", "task": "Schreib die -ing-Form. Achte auf die Schreibweise: stummes -e fällt weg (write → writing), kurzer Vokal + Konsonant wird verdoppelt (swim → swimming), -ie wird zu -y (lie → lying).", "columns": [""], "items": [
       { "id": "L02-E4-1", "prompt": "swim" }, { "id": "L02-E4-2", "prompt": "write" }, { "id": "L02-E4-3", "prompt": "travel" }, { "id": "L02-E4-4", "prompt": "take" },
       { "id": "L02-E4-5", "prompt": "get" }, { "id": "L02-E4-6", "prompt": "sit" }, { "id": "L02-E4-7", "prompt": "try" }, { "id": "L02-E4-8", "prompt": "put" }
     ]}

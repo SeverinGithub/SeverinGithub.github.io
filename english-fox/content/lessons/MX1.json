@@ -18,7 +18,7 @@
   {
    "id": "MX1-E1",
    "type": "grid",
-   "title": "Mixed tenses",
+   "title": "Mixed tenses", "task": "In jeder Zeile steht ein Satz in einer Zeitform. Schreib ihn in alle anderen Spalten in der jeweiligen Zeitform. Ohne Überschrift: wähle zuerst die Zeitform aus. In der letzten Zeile trägst du typische Signalwörter ein.",
    "tenses": [
     "present perfect",
     "past progressive",

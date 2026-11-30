@@ -20,7 +20,7 @@
   {
    "id": "L14-E1",
    "type": "gap_fill",
-   "title": "Fill in the gaps, please.",
+   "title": "Fill in the gaps, please.", "task": "Setze das Verb im past perfect ein: had + 3. Form. Beispiel: The girl had played football.",
    "items": [
     {
      "id": "L14-E1-1",
@@ -59,7 +59,7 @@
   {
    "id": "L14-E2",
    "type": "write",
-   "title": "Rewrite the sentences using the past perfect, please.",
+   "title": "Rewrite the sentences using the past perfect, please.", "task": "Schreib den Satz im past perfect: had + 3. Form. Beispiel: Lucy wore a dress. → Lucy had worn a dress.",
    "items": [
     {
      "id": "L14-E2-1",
@@ -111,7 +111,7 @@
    "id": "L14-E3",
    "type": "error_correction",
    "noError": true,
-   "title": "Find the mistakes and correct.",
+   "title": "Find the mistakes and correct.", "task": "Prüfe jeden Satz im past perfect. Ist ein Fehler drin, tippe ihn an und schreib den Satz richtig. Ist er schon richtig, wähle „Kein Fehler“.",
    "items": [
     {
      "id": "L14-E3-1",
@@ -159,7 +159,7 @@
    "id": "L14-E4",
    "type": "write",
    "inline": true,
-   "title": "Finish the sentences using the past perfect, please.",
+   "title": "Finish the sentences using the past perfect, please.", "task": "Ergänze den Satz mit einem eigenen Ende im past perfect (had + 3. Form). Es beschreibt, was vorher passiert war.",
    "items": [
     {
      "id": "L14-E4-1",

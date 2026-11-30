@@ -427,7 +427,7 @@ function Grid({ ex }: Props) {
   const tenses = ex.tenses ?? []
   return (
     <>
-      <p className="hint">Erkenne die Zeitform des Satzes und schreibe ihn in alle anderen Zeitformen. Leere Spaltenköpfe: Zeitform auswählen. Letzte Zeile: Signalwörter.</p>
+      {!ex.task && <p className="hint">Erkenne die Zeitform des Satzes und schreibe ihn in alle anderen Zeitformen. Leere Spaltenköpfe: Zeitform auswählen. Letzte Zeile: Signalwörter.</p>}
       <div className="grid-scroll">
         <table className="mgrid">
           <thead>

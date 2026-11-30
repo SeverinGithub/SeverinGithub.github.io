@@ -1,7 +1,9 @@
 # English Fox GT – Grammar Trainer (PWA)
 
-Learning path through the 17 grammar worksheets (simple present → past perfect + 2× mixed tenses),
-with stars, Speed points, a streak, mistake practice and handwriting via Apple Pencil.
+Start page with statistics (streak, Speed, trophies, badges, this week) and two ways to learn:
+1. **Grammatik-Strecke:** learning path through the 17 grammar worksheets (simple present → past perfect + 2× mixed tenses),
+   with stars, mistake practice and handwriting via Apple Pencil.
+2. **Vokabeltrainer:** rounds of 10 random cards from a basic vocabulary, English → German or German → English.
 
 Live: https://severingithub.github.io/english-fox/
 
@@ -50,6 +52,12 @@ The API key exists only in Supabase. The function uses server-side refusal fallb
 - [ ] Eraser / undo / clear work, Pencil eraser (if available)
 - [ ] Field grows when you write down to the bottom edge
 - [ ] Standalone mode after "Zum Home-Bildschirm", app starts offline
+
+## Vocabulary trainer
+- Word list: `content/vocab.json` (~490 words in 15 topics). Each entry: `en` and `de` as lists of accepted forms (first one is shown), nouns with article, verbs with "to".
+- Checking (`src/lib/vocab.ts`): articles and "to" optional, case ignored, ä/ae etc. equal, 1 typo (2 from 7 letters) counts as "almost" (= right, spelling shown). Words with the same meaning are accepted too (groß → big / tall).
+- Level: every 10 correct answers one level up (`vocabConfig.perLevel`). New and often-missed words come up more often.
+- Rounds count for streak, daily goal and Speed; badges for level 1/5/10 and a perfect round.
 
 ## Gamification
 - **Stars, Speed (XP), trophies, streak** – rules in `src/config/scoring.ts`.

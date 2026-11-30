@@ -1,0 +1,4599 @@
+[
+{
+"en": [
+"mother",
+"mum",
+"mom"
+],
+"de": [
+"die Mutter",
+"Mama"
+],
+"cat": "Familie"
+},
+{
+"en": [
+"father",
+"dad"
+],
+"de": [
+"der Vater",
+"Papa"
+],
+"cat": "Familie"
+},
+{
+"en": [
+"parents"
+],
+"de": [
+"die Eltern"
+],
+"cat": "Familie"
+},
+{
+"en": [
+"brother"
+],
+"de": [
+"der Bruder"
+],
+"cat": "Familie"
+},
+{
+"en": [
+"sister"
+],
+"de": [
+"die Schwester"
+],
+"cat": "Familie"
+},
+{
+"en": [
+"son"
+],
+"de": [
+"der Sohn"
+],
+"cat": "Familie"
+},
+{
+"en": [
+"daughter"
+],
+"de": [
+"die Tochter"
+],
+"cat": "Familie"
+},
+{
+"en": [
+"grandma",
+"grandmother"
+],
+"de": [
+"die Oma",
+"Großmutter"
+],
+"cat": "Familie"
+},
+{
+"en": [
+"grandpa",
+"grandfather"
+],
+"de": [
+"der Opa",
+"Großvater"
+],
+"cat": "Familie"
+},
+{
+"en": [
+"uncle"
+],
+"de": [
+"der Onkel"
+],
+"cat": "Familie"
+},
+{
+"en": [
+"aunt"
+],
+"de": [
+"die Tante"
+],
+"cat": "Familie"
+},
+{
+"en": [
+"cousin"
+],
+"de": [
+"der Cousin",
+"die Cousine"
+],
+"cat": "Familie"
+},
+{
+"en": [
+"family"
+],
+"de": [
+"die Familie"
+],
+"cat": "Familie"
+},
+{
+"en": [
+"baby"
+],
+"de": [
+"das Baby"
+],
+"cat": "Familie"
+},
+{
+"en": [
+"child"
+],
+"de": [
+"das Kind"
+],
+"cat": "Familie"
+},
+{
+"en": [
+"children"
+],
+"de": [
+"die Kinder"
+],
+"cat": "Familie"
+},
+{
+"en": [
+"friend"
+],
+"de": [
+"der Freund",
+"die Freundin"
+],
+"cat": "Familie"
+},
+{
+"en": [
+"boy"
+],
+"de": [
+"der Junge"
+],
+"cat": "Familie"
+},
+{
+"en": [
+"girl"
+],
+"de": [
+"das Mädchen"
+],
+"cat": "Familie"
+},
+{
+"en": [
+"man"
+],
+"de": [
+"der Mann"
+],
+"cat": "Familie"
+},
+{
+"en": [
+"woman"
+],
+"de": [
+"die Frau"
+],
+"cat": "Familie"
+},
+{
+"en": [
+"people"
+],
+"de": [
+"die Leute",
+"Menschen"
+],
+"cat": "Familie"
+},
+{
+"en": [
+"neighbour",
+"neighbor"
+],
+"de": [
+"der Nachbar",
+"die Nachbarin"
+],
+"cat": "Familie"
+},
+{
+"en": [
+"head"
+],
+"de": [
+"der Kopf"
+],
+"cat": "Körper"
+},
+{
+"en": [
+"hair"
+],
+"de": [
+"die Haare",
+"das Haar"
+],
+"cat": "Körper"
+},
+{
+"en": [
+"face"
+],
+"de": [
+"das Gesicht"
+],
+"cat": "Körper"
+},
+{
+"en": [
+"eye"
+],
+"de": [
+"das Auge"
+],
+"cat": "Körper"
+},
+{
+"en": [
+"ear"
+],
+"de": [
+"das Ohr"
+],
+"cat": "Körper"
+},
+{
+"en": [
+"nose"
+],
+"de": [
+"die Nase"
+],
+"cat": "Körper"
+},
+{
+"en": [
+"mouth"
+],
+"de": [
+"der Mund"
+],
+"cat": "Körper"
+},
+{
+"en": [
+"tooth"
+],
+"de": [
+"der Zahn"
+],
+"cat": "Körper"
+},
+{
+"en": [
+"teeth"
+],
+"de": [
+"die Zähne"
+],
+"cat": "Körper"
+},
+{
+"en": [
+"neck"
+],
+"de": [
+"der Hals"
+],
+"cat": "Körper"
+},
+{
+"en": [
+"arm"
+],
+"de": [
+"der Arm"
+],
+"cat": "Körper"
+},
+{
+"en": [
+"hand"
+],
+"de": [
+"die Hand"
+],
+"cat": "Körper"
+},
+{
+"en": [
+"finger"
+],
+"de": [
+"der Finger"
+],
+"cat": "Körper"
+},
+{
+"en": [
+"leg"
+],
+"de": [
+"das Bein"
+],
+"cat": "Körper"
+},
+{
+"en": [
+"foot"
+],
+"de": [
+"der Fuß"
+],
+"cat": "Körper"
+},
+{
+"en": [
+"feet"
+],
+"de": [
+"die Füße"
+],
+"cat": "Körper"
+},
+{
+"en": [
+"back"
+],
+"de": [
+"der Rücken"
+],
+"cat": "Körper"
+},
+{
+"en": [
+"stomach",
+"belly"
+],
+"de": [
+"der Bauch",
+"Magen"
+],
+"cat": "Körper"
+},
+{
+"en": [
+"heart"
+],
+"de": [
+"das Herz"
+],
+"cat": "Körper"
+},
+{
+"en": [
+"bread"
+],
+"de": [
+"das Brot"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"butter"
+],
+"de": [
+"die Butter"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"cheese"
+],
+"de": [
+"der Käse"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"egg"
+],
+"de": [
+"das Ei"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"milk"
+],
+"de": [
+"die Milch"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"water"
+],
+"de": [
+"das Wasser"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"juice"
+],
+"de": [
+"der Saft"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"tea"
+],
+"de": [
+"der Tee"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"coffee"
+],
+"de": [
+"der Kaffee"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"apple"
+],
+"de": [
+"der Apfel"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"banana"
+],
+"de": [
+"die Banane"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"orange"
+],
+"de": [
+"die Orange",
+"Apfelsine"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"strawberry"
+],
+"de": [
+"die Erdbeere"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"potato"
+],
+"de": [
+"die Kartoffel"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"tomato"
+],
+"de": [
+"die Tomate"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"carrot"
+],
+"de": [
+"die Karotte",
+"Möhre"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"vegetables"
+],
+"de": [
+"das Gemüse"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"fruit"
+],
+"de": [
+"das Obst",
+"die Frucht"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"meat"
+],
+"de": [
+"das Fleisch"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"fish"
+],
+"de": [
+"der Fisch"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"chicken"
+],
+"de": [
+"das Hähnchen",
+"Huhn"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"sausage"
+],
+"de": [
+"die Wurst",
+"das Würstchen"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"rice"
+],
+"de": [
+"der Reis"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"soup"
+],
+"de": [
+"die Suppe"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"salad"
+],
+"de": [
+"der Salat"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"cake"
+],
+"de": [
+"der Kuchen"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"chocolate"
+],
+"de": [
+"die Schokolade"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"sugar"
+],
+"de": [
+"der Zucker"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"salt"
+],
+"de": [
+"das Salz"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"ice cream"
+],
+"de": [
+"das Eis"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"sandwich"
+],
+"de": [
+"das Sandwich",
+"belegte Brot"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"breakfast"
+],
+"de": [
+"das Frühstück"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"lunch"
+],
+"de": [
+"das Mittagessen"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"dinner"
+],
+"de": [
+"das Abendessen"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"food"
+],
+"de": [
+"das Essen"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"drink"
+],
+"de": [
+"das Getränk"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"hungry"
+],
+"de": [
+"hungrig"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"thirsty"
+],
+"de": [
+"durstig"
+],
+"cat": "Essen und Trinken"
+},
+{
+"en": [
+"dog"
+],
+"de": [
+"der Hund"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"cat"
+],
+"de": [
+"die Katze"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"horse"
+],
+"de": [
+"das Pferd"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"cow"
+],
+"de": [
+"die Kuh"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"pig"
+],
+"de": [
+"das Schwein"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"sheep"
+],
+"de": [
+"das Schaf"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"mouse"
+],
+"de": [
+"die Maus"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"rabbit"
+],
+"de": [
+"das Kaninchen",
+"der Hase"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"bird"
+],
+"de": [
+"der Vogel"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"duck"
+],
+"de": [
+"die Ente"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"hen"
+],
+"de": [
+"das Huhn",
+"die Henne"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"fox"
+],
+"de": [
+"der Fuchs"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"bear"
+],
+"de": [
+"der Bär"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"wolf"
+],
+"de": [
+"der Wolf"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"lion"
+],
+"de": [
+"der Löwe"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"tiger"
+],
+"de": [
+"der Tiger"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"elephant"
+],
+"de": [
+"der Elefant"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"monkey"
+],
+"de": [
+"der Affe"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"snake"
+],
+"de": [
+"die Schlange"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"frog"
+],
+"de": [
+"der Frosch"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"spider"
+],
+"de": [
+"die Spinne"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"bee"
+],
+"de": [
+"die Biene"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"butterfly"
+],
+"de": [
+"der Schmetterling"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"animal"
+],
+"de": [
+"das Tier"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"pet"
+],
+"de": [
+"das Haustier"
+],
+"cat": "Tiere"
+},
+{
+"en": [
+"school"
+],
+"de": [
+"die Schule"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"teacher"
+],
+"de": [
+"der Lehrer",
+"die Lehrerin"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"pupil",
+"student"
+],
+"de": [
+"der Schüler",
+"die Schülerin"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"classroom"
+],
+"de": [
+"das Klassenzimmer"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"lesson"
+],
+"de": [
+"die Unterrichtsstunde",
+"Stunde",
+"Lektion"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"homework"
+],
+"de": [
+"die Hausaufgaben",
+"Hausaufgabe"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"book"
+],
+"de": [
+"das Buch"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"exercise book"
+],
+"de": [
+"das Heft"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"pen"
+],
+"de": [
+"der Stift",
+"Kugelschreiber",
+"Füller"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"pencil"
+],
+"de": [
+"der Bleistift"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"rubber",
+"eraser"
+],
+"de": [
+"der Radiergummi"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"ruler"
+],
+"de": [
+"das Lineal"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"bag",
+"schoolbag"
+],
+"de": [
+"die Tasche",
+"Schultasche"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"desk"
+],
+"de": [
+"der Schreibtisch",
+"das Pult"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"board"
+],
+"de": [
+"die Tafel"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"word"
+],
+"de": [
+"das Wort"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"sentence"
+],
+"de": [
+"der Satz"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"question"
+],
+"de": [
+"die Frage"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"answer"
+],
+"de": [
+"die Antwort"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"test"
+],
+"de": [
+"der Test",
+"die Klassenarbeit"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"mistake"
+],
+"de": [
+"der Fehler"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"break"
+],
+"de": [
+"die Pause"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"subject"
+],
+"de": [
+"das Schulfach",
+"Fach"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"maths",
+"math"
+],
+"de": [
+"Mathe",
+"Mathematik"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"English"
+],
+"de": [
+"Englisch"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"German"
+],
+"de": [
+"Deutsch"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"art"
+],
+"de": [
+"Kunst"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"music"
+],
+"de": [
+"Musik"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"sport",
+"PE"
+],
+"de": [
+"Sport"
+],
+"cat": "Schule"
+},
+{
+"en": [
+"house"
+],
+"de": [
+"das Haus"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"flat",
+"apartment"
+],
+"de": [
+"die Wohnung"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"home"
+],
+"de": [
+"das Zuhause"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"room"
+],
+"de": [
+"das Zimmer",
+"der Raum"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"kitchen"
+],
+"de": [
+"die Küche"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"bathroom"
+],
+"de": [
+"das Badezimmer",
+"Bad"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"bedroom"
+],
+"de": [
+"das Schlafzimmer"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"living room"
+],
+"de": [
+"das Wohnzimmer"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"garden"
+],
+"de": [
+"der Garten"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"door"
+],
+"de": [
+"die Tür"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"window"
+],
+"de": [
+"das Fenster"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"wall"
+],
+"de": [
+"die Wand"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"floor"
+],
+"de": [
+"der Boden",
+"Fußboden"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"stairs"
+],
+"de": [
+"die Treppe"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"table"
+],
+"de": [
+"der Tisch"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"chair"
+],
+"de": [
+"der Stuhl"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"bed"
+],
+"de": [
+"das Bett"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"sofa"
+],
+"de": [
+"das Sofa"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"lamp"
+],
+"de": [
+"die Lampe"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"cupboard"
+],
+"de": [
+"der Schrank"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"fridge"
+],
+"de": [
+"der Kühlschrank"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"key"
+],
+"de": [
+"der Schlüssel"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"picture"
+],
+"de": [
+"das Bild"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"clock"
+],
+"de": [
+"die Uhr"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"plate"
+],
+"de": [
+"der Teller"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"cup"
+],
+"de": [
+"die Tasse"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"glass"
+],
+"de": [
+"das Glas"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"knife"
+],
+"de": [
+"das Messer"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"fork"
+],
+"de": [
+"die Gabel"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"spoon"
+],
+"de": [
+"der Löffel"
+],
+"cat": "Zuhause"
+},
+{
+"en": [
+"clothes"
+],
+"de": [
+"die Kleidung",
+"Kleider"
+],
+"cat": "Kleidung"
+},
+{
+"en": [
+"shirt"
+],
+"de": [
+"das Hemd"
+],
+"cat": "Kleidung"
+},
+{
+"en": [
+"T-shirt"
+],
+"de": [
+"das T-Shirt"
+],
+"cat": "Kleidung"
+},
+{
+"en": [
+"trousers",
+"pants"
+],
+"de": [
+"die Hose"
+],
+"cat": "Kleidung"
+},
+{
+"en": [
+"jeans"
+],
+"de": [
+"die Jeans"
+],
+"cat": "Kleidung"
+},
+{
+"en": [
+"dress"
+],
+"de": [
+"das Kleid"
+],
+"cat": "Kleidung"
+},
+{
+"en": [
+"skirt"
+],
+"de": [
+"der Rock"
+],
+"cat": "Kleidung"
+},
+{
+"en": [
+"jacket"
+],
+"de": [
+"die Jacke"
+],
+"cat": "Kleidung"
+},
+{
+"en": [
+"coat"
+],
+"de": [
+"der Mantel"
+],
+"cat": "Kleidung"
+},
+{
+"en": [
+"jumper",
+"sweater",
+"pullover"
+],
+"de": [
+"der Pullover",
+"Pulli"
+],
+"cat": "Kleidung"
+},
+{
+"en": [
+"shoe"
+],
+"de": [
+"der Schuh"
+],
+"cat": "Kleidung"
+},
+{
+"en": [
+"shoes"
+],
+"de": [
+"die Schuhe"
+],
+"cat": "Kleidung"
+},
+{
+"en": [
+"sock"
+],
+"de": [
+"die Socke"
+],
+"cat": "Kleidung"
+},
+{
+"en": [
+"hat"
+],
+"de": [
+"der Hut"
+],
+"cat": "Kleidung"
+},
+{
+"en": [
+"cap"
+],
+"de": [
+"die Mütze",
+"Kappe"
+],
+"cat": "Kleidung"
+},
+{
+"en": [
+"scarf"
+],
+"de": [
+"der Schal"
+],
+"cat": "Kleidung"
+},
+{
+"en": [
+"glasses"
+],
+"de": [
+"die Brille"
+],
+"cat": "Kleidung"
+},
+{
+"en": [
+"red"
+],
+"de": [
+"rot"
+],
+"cat": "Farben"
+},
+{
+"en": [
+"blue"
+],
+"de": [
+"blau"
+],
+"cat": "Farben"
+},
+{
+"en": [
+"green"
+],
+"de": [
+"grün"
+],
+"cat": "Farben"
+},
+{
+"en": [
+"yellow"
+],
+"de": [
+"gelb"
+],
+"cat": "Farben"
+},
+{
+"en": [
+"black"
+],
+"de": [
+"schwarz"
+],
+"cat": "Farben"
+},
+{
+"en": [
+"white"
+],
+"de": [
+"weiß"
+],
+"cat": "Farben"
+},
+{
+"en": [
+"brown"
+],
+"de": [
+"braun"
+],
+"cat": "Farben"
+},
+{
+"en": [
+"grey",
+"gray"
+],
+"de": [
+"grau"
+],
+"cat": "Farben"
+},
+{
+"en": [
+"pink"
+],
+"de": [
+"rosa",
+"pink"
+],
+"cat": "Farben"
+},
+{
+"en": [
+"purple"
+],
+"de": [
+"lila",
+"violett"
+],
+"cat": "Farben"
+},
+{
+"en": [
+"orange"
+],
+"de": [
+"orange"
+],
+"cat": "Farben"
+},
+{
+"en": [
+"colour",
+"color"
+],
+"de": [
+"die Farbe"
+],
+"cat": "Farben"
+},
+{
+"en": [
+"one"
+],
+"de": [
+"eins"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"two"
+],
+"de": [
+"zwei"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"three"
+],
+"de": [
+"drei"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"four"
+],
+"de": [
+"vier"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"five"
+],
+"de": [
+"fünf"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"six"
+],
+"de": [
+"sechs"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"seven"
+],
+"de": [
+"sieben"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"eight"
+],
+"de": [
+"acht"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"nine"
+],
+"de": [
+"neun"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"ten"
+],
+"de": [
+"zehn"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"twelve"
+],
+"de": [
+"zwölf"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"twenty"
+],
+"de": [
+"zwanzig"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"hundred"
+],
+"de": [
+"hundert"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"first"
+],
+"de": [
+"erste",
+"erster",
+"erstes"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"second"
+],
+"de": [
+"der zweite",
+"die Sekunde"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"time"
+],
+"de": [
+"die Zeit"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"hour"
+],
+"de": [
+"die Stunde"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"minute"
+],
+"de": [
+"die Minute"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"day"
+],
+"de": [
+"der Tag"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"week"
+],
+"de": [
+"die Woche"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"month"
+],
+"de": [
+"der Monat"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"year"
+],
+"de": [
+"das Jahr"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"today"
+],
+"de": [
+"heute"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"tomorrow"
+],
+"de": [
+"morgen"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"yesterday"
+],
+"de": [
+"gestern"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"morning"
+],
+"de": [
+"der Morgen",
+"Vormittag"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"afternoon"
+],
+"de": [
+"der Nachmittag"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"evening"
+],
+"de": [
+"der Abend"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"night"
+],
+"de": [
+"die Nacht"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"weekend"
+],
+"de": [
+"das Wochenende"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"Monday"
+],
+"de": [
+"Montag"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"Tuesday"
+],
+"de": [
+"Dienstag"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"Wednesday"
+],
+"de": [
+"Mittwoch"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"Thursday"
+],
+"de": [
+"Donnerstag"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"Friday"
+],
+"de": [
+"Freitag"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"Saturday"
+],
+"de": [
+"Samstag"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"Sunday"
+],
+"de": [
+"Sonntag"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"birthday"
+],
+"de": [
+"der Geburtstag"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"holidays",
+"vacation"
+],
+"de": [
+"die Ferien",
+"der Urlaub"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"always"
+],
+"de": [
+"immer"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"never"
+],
+"de": [
+"nie",
+"niemals"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"often"
+],
+"de": [
+"oft"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"sometimes"
+],
+"de": [
+"manchmal"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"usually"
+],
+"de": [
+"normalerweise",
+"meistens"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"now"
+],
+"de": [
+"jetzt"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"soon"
+],
+"de": [
+"bald"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"later"
+],
+"de": [
+"später"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"early"
+],
+"de": [
+"früh"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"late"
+],
+"de": [
+"spät"
+],
+"cat": "Zahlen und Zeit"
+},
+{
+"en": [
+"weather"
+],
+"de": [
+"das Wetter"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"sun"
+],
+"de": [
+"die Sonne"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"rain"
+],
+"de": [
+"der Regen"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"snow"
+],
+"de": [
+"der Schnee"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"wind"
+],
+"de": [
+"der Wind"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"cloud"
+],
+"de": [
+"die Wolke"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"sky"
+],
+"de": [
+"der Himmel"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"hot"
+],
+"de": [
+"heiß"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"cold"
+],
+"de": [
+"kalt"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"warm"
+],
+"de": [
+"warm"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"sunny"
+],
+"de": [
+"sonnig"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"rainy"
+],
+"de": [
+"regnerisch"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"spring"
+],
+"de": [
+"der Frühling"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"summer"
+],
+"de": [
+"der Sommer"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"autumn",
+"fall"
+],
+"de": [
+"der Herbst"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"winter"
+],
+"de": [
+"der Winter"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"tree"
+],
+"de": [
+"der Baum"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"flower"
+],
+"de": [
+"die Blume"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"grass"
+],
+"de": [
+"das Gras"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"forest",
+"wood"
+],
+"de": [
+"der Wald"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"river"
+],
+"de": [
+"der Fluss"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"lake"
+],
+"de": [
+"der See"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"sea"
+],
+"de": [
+"das Meer",
+"die See"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"beach"
+],
+"de": [
+"der Strand"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"mountain"
+],
+"de": [
+"der Berg"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"island"
+],
+"de": [
+"die Insel"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"star"
+],
+"de": [
+"der Stern"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"moon"
+],
+"de": [
+"der Mond"
+],
+"cat": "Wetter und Natur"
+},
+{
+"en": [
+"town",
+"city"
+],
+"de": [
+"die Stadt"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"village"
+],
+"de": [
+"das Dorf"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"street",
+"road"
+],
+"de": [
+"die Straße"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"shop",
+"store"
+],
+"de": [
+"der Laden",
+"das Geschäft"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"supermarket"
+],
+"de": [
+"der Supermarkt"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"market"
+],
+"de": [
+"der Markt"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"bank"
+],
+"de": [
+"die Bank"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"church"
+],
+"de": [
+"die Kirche"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"hospital"
+],
+"de": [
+"das Krankenhaus"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"park"
+],
+"de": [
+"der Park"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"library"
+],
+"de": [
+"die Bücherei",
+"Bibliothek"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"station"
+],
+"de": [
+"der Bahnhof"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"airport"
+],
+"de": [
+"der Flughafen"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"bridge"
+],
+"de": [
+"die Brücke"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"car"
+],
+"de": [
+"das Auto"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"bus"
+],
+"de": [
+"der Bus"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"train"
+],
+"de": [
+"der Zug"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"bike",
+"bicycle"
+],
+"de": [
+"das Fahrrad",
+"Rad"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"plane"
+],
+"de": [
+"das Flugzeug"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"ship",
+"boat"
+],
+"de": [
+"das Schiff",
+"Boot"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"ticket"
+],
+"de": [
+"die Fahrkarte",
+"das Ticket"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"map"
+],
+"de": [
+"die Karte",
+"Landkarte",
+"der Stadtplan"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"left"
+],
+"de": [
+"links"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"right"
+],
+"de": [
+"rechts",
+"richtig"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"money"
+],
+"de": [
+"das Geld"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"price"
+],
+"de": [
+"der Preis"
+],
+"cat": "Stadt und Verkehr"
+},
+{
+"en": [
+"game"
+],
+"de": [
+"das Spiel"
+],
+"cat": "Freizeit"
+},
+{
+"en": [
+"ball"
+],
+"de": [
+"der Ball"
+],
+"cat": "Freizeit"
+},
+{
+"en": [
+"football",
+"soccer"
+],
+"de": [
+"der Fußball"
+],
+"cat": "Freizeit"
+},
+{
+"en": [
+"team"
+],
+"de": [
+"die Mannschaft",
+"das Team"
+],
+"cat": "Freizeit"
+},
+{
+"en": [
+"match"
+],
+"de": [
+"das Spiel",
+"Match"
+],
+"cat": "Freizeit"
+},
+{
+"en": [
+"song"
+],
+"de": [
+"das Lied"
+],
+"cat": "Freizeit"
+},
+{
+"en": [
+"film",
+"movie"
+],
+"de": [
+"der Film"
+],
+"cat": "Freizeit"
+},
+{
+"en": [
+"cinema"
+],
+"de": [
+"das Kino"
+],
+"cat": "Freizeit"
+},
+{
+"en": [
+"party"
+],
+"de": [
+"die Party",
+"Feier"
+],
+"cat": "Freizeit"
+},
+{
+"en": [
+"present",
+"gift"
+],
+"de": [
+"das Geschenk"
+],
+"cat": "Freizeit"
+},
+{
+"en": [
+"toy"
+],
+"de": [
+"das Spielzeug"
+],
+"cat": "Freizeit"
+},
+{
+"en": [
+"computer"
+],
+"de": [
+"der Computer"
+],
+"cat": "Freizeit"
+},
+{
+"en": [
+"phone",
+"mobile"
+],
+"de": [
+"das Handy",
+"Telefon"
+],
+"cat": "Freizeit"
+},
+{
+"en": [
+"photo"
+],
+"de": [
+"das Foto"
+],
+"cat": "Freizeit"
+},
+{
+"en": [
+"hobby"
+],
+"de": [
+"das Hobby"
+],
+"cat": "Freizeit"
+},
+{
+"en": [
+"swimming pool"
+],
+"de": [
+"das Schwimmbad"
+],
+"cat": "Freizeit"
+},
+{
+"en": [
+"holiday"
+],
+"de": [
+"der Urlaub",
+"Feiertag"
+],
+"cat": "Freizeit"
+},
+{
+"en": [
+"trip"
+],
+"de": [
+"der Ausflug",
+"die Reise"
+],
+"cat": "Freizeit"
+},
+{
+"en": [
+"to be"
+],
+"de": [
+"sein"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to have"
+],
+"de": [
+"haben"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to go"
+],
+"de": [
+"gehen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to come"
+],
+"de": [
+"kommen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to see"
+],
+"de": [
+"sehen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to look"
+],
+"de": [
+"schauen",
+"gucken",
+"aussehen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to watch"
+],
+"de": [
+"anschauen",
+"zuschauen",
+"ansehen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to hear"
+],
+"de": [
+"hören"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to listen"
+],
+"de": [
+"zuhören"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to say"
+],
+"de": [
+"sagen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to tell"
+],
+"de": [
+"erzählen",
+"sagen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to speak"
+],
+"de": [
+"sprechen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to talk"
+],
+"de": [
+"reden",
+"sprechen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to ask"
+],
+"de": [
+"fragen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to answer"
+],
+"de": [
+"antworten"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to read"
+],
+"de": [
+"lesen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to write"
+],
+"de": [
+"schreiben"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to learn"
+],
+"de": [
+"lernen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to teach"
+],
+"de": [
+"unterrichten",
+"lehren"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to know"
+],
+"de": [
+"wissen",
+"kennen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to think"
+],
+"de": [
+"denken",
+"glauben"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to understand"
+],
+"de": [
+"verstehen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to eat"
+],
+"de": [
+"essen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to drink"
+],
+"de": [
+"trinken"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to cook"
+],
+"de": [
+"kochen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to sleep"
+],
+"de": [
+"schlafen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to wake up"
+],
+"de": [
+"aufwachen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to get up"
+],
+"de": [
+"aufstehen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to play"
+],
+"de": [
+"spielen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to run"
+],
+"de": [
+"rennen",
+"laufen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to walk"
+],
+"de": [
+"gehen",
+"spazieren gehen",
+"laufen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to swim"
+],
+"de": [
+"schwimmen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to ride"
+],
+"de": [
+"reiten",
+"fahren"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to drive"
+],
+"de": [
+"fahren"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to fly"
+],
+"de": [
+"fliegen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to jump"
+],
+"de": [
+"springen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to sing"
+],
+"de": [
+"singen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to dance"
+],
+"de": [
+"tanzen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to draw"
+],
+"de": [
+"zeichnen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to paint"
+],
+"de": [
+"malen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to buy"
+],
+"de": [
+"kaufen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to sell"
+],
+"de": [
+"verkaufen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to pay"
+],
+"de": [
+"bezahlen",
+"zahlen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to give"
+],
+"de": [
+"geben"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to take"
+],
+"de": [
+"nehmen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to bring"
+],
+"de": [
+"bringen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to make"
+],
+"de": [
+"machen",
+"herstellen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to do"
+],
+"de": [
+"machen",
+"tun"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to help"
+],
+"de": [
+"helfen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to find"
+],
+"de": [
+"finden"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to lose"
+],
+"de": [
+"verlieren"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to win"
+],
+"de": [
+"gewinnen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to open"
+],
+"de": [
+"öffnen",
+"aufmachen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to close"
+],
+"de": [
+"schließen",
+"zumachen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to start",
+"to begin"
+],
+"de": [
+"anfangen",
+"beginnen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to stop"
+],
+"de": [
+"aufhören",
+"anhalten"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to wait"
+],
+"de": [
+"warten"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to stay"
+],
+"de": [
+"bleiben"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to live"
+],
+"de": [
+"leben",
+"wohnen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to love"
+],
+"de": [
+"lieben"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to like"
+],
+"de": [
+"mögen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to hate"
+],
+"de": [
+"hassen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to want"
+],
+"de": [
+"wollen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to need"
+],
+"de": [
+"brauchen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to try"
+],
+"de": [
+"versuchen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to use"
+],
+"de": [
+"benutzen",
+"verwenden"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to work"
+],
+"de": [
+"arbeiten"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to clean"
+],
+"de": [
+"putzen",
+"sauber machen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to wash"
+],
+"de": [
+"waschen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to carry"
+],
+"de": [
+"tragen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to wear"
+],
+"de": [
+"tragen",
+"anhaben"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to meet"
+],
+"de": [
+"treffen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to visit"
+],
+"de": [
+"besuchen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to call"
+],
+"de": [
+"anrufen",
+"rufen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to send"
+],
+"de": [
+"schicken",
+"senden"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to show"
+],
+"de": [
+"zeigen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to forget"
+],
+"de": [
+"vergessen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to remember"
+],
+"de": [
+"sich erinnern"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to laugh"
+],
+"de": [
+"lachen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to cry"
+],
+"de": [
+"weinen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to smile"
+],
+"de": [
+"lächeln"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to sit"
+],
+"de": [
+"sitzen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to stand"
+],
+"de": [
+"stehen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to fall"
+],
+"de": [
+"fallen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to catch"
+],
+"de": [
+"fangen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to throw"
+],
+"de": [
+"werfen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to break"
+],
+"de": [
+"zerbrechen",
+"brechen",
+"kaputt machen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to build"
+],
+"de": [
+"bauen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to grow"
+],
+"de": [
+"wachsen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to feel"
+],
+"de": [
+"fühlen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"to hope"
+],
+"de": [
+"hoffen"
+],
+"cat": "Verben"
+},
+{
+"en": [
+"big"
+],
+"de": [
+"groß"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"small",
+"little"
+],
+"de": [
+"klein"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"tall"
+],
+"de": [
+"groß"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"short"
+],
+"de": [
+"kurz",
+"klein"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"long"
+],
+"de": [
+"lang"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"old"
+],
+"de": [
+"alt"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"new"
+],
+"de": [
+"neu"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"young"
+],
+"de": [
+"jung"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"good"
+],
+"de": [
+"gut"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"bad"
+],
+"de": [
+"schlecht",
+"schlimm"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"nice"
+],
+"de": [
+"nett",
+"schön"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"beautiful"
+],
+"de": [
+"schön",
+"wunderschön"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"pretty"
+],
+"de": [
+"hübsch"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"ugly"
+],
+"de": [
+"hässlich"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"happy"
+],
+"de": [
+"glücklich",
+"froh"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"sad"
+],
+"de": [
+"traurig"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"angry"
+],
+"de": [
+"wütend",
+"böse",
+"sauer"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"tired"
+],
+"de": [
+"müde"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"afraid",
+"scared"
+],
+"de": [
+"ängstlich",
+"verängstigt"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"funny"
+],
+"de": [
+"lustig",
+"witzig"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"boring"
+],
+"de": [
+"langweilig"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"interesting"
+],
+"de": [
+"interessant"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"easy"
+],
+"de": [
+"leicht",
+"einfach"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"difficult",
+"hard"
+],
+"de": [
+"schwierig",
+"schwer"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"fast",
+"quick"
+],
+"de": [
+"schnell"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"slow"
+],
+"de": [
+"langsam"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"loud"
+],
+"de": [
+"laut"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"quiet"
+],
+"de": [
+"leise",
+"ruhig"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"clean"
+],
+"de": [
+"sauber"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"dirty"
+],
+"de": [
+"schmutzig",
+"dreckig"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"full"
+],
+"de": [
+"voll"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"empty"
+],
+"de": [
+"leer"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"rich"
+],
+"de": [
+"reich"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"poor"
+],
+"de": [
+"arm"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"strong"
+],
+"de": [
+"stark"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"weak"
+],
+"de": [
+"schwach"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"cheap"
+],
+"de": [
+"billig",
+"günstig"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"expensive"
+],
+"de": [
+"teuer"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"right",
+"correct"
+],
+"de": [
+"richtig"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"wrong"
+],
+"de": [
+"falsch"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"friendly"
+],
+"de": [
+"freundlich"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"kind"
+],
+"de": [
+"nett",
+"freundlich"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"favourite",
+"favorite"
+],
+"de": [
+"Lieblings-",
+"liebste"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"different"
+],
+"de": [
+"anders",
+"verschieden"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"same"
+],
+"de": [
+"gleich",
+"derselbe"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"important"
+],
+"de": [
+"wichtig"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"dangerous"
+],
+"de": [
+"gefährlich"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"free"
+],
+"de": [
+"frei",
+"kostenlos"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"ready"
+],
+"de": [
+"fertig",
+"bereit"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"busy"
+],
+"de": [
+"beschäftigt"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"sick",
+"ill"
+],
+"de": [
+"krank"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"healthy"
+],
+"de": [
+"gesund"
+],
+"cat": "Adjektive"
+},
+{
+"en": [
+"yes"
+],
+"de": [
+"ja"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"no"
+],
+"de": [
+"nein"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"please"
+],
+"de": [
+"bitte"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"thank you",
+"thanks"
+],
+"de": [
+"danke"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"sorry"
+],
+"de": [
+"Entschuldigung",
+"tut mir leid"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"hello",
+"hi"
+],
+"de": [
+"hallo"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"goodbye",
+"bye"
+],
+"de": [
+"tschüss",
+"auf Wiedersehen"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"here"
+],
+"de": [
+"hier"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"there"
+],
+"de": [
+"da",
+"dort"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"and"
+],
+"de": [
+"und"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"but"
+],
+"de": [
+"aber"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"or"
+],
+"de": [
+"oder"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"because"
+],
+"de": [
+"weil"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"with"
+],
+"de": [
+"mit"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"without"
+],
+"de": [
+"ohne"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"very"
+],
+"de": [
+"sehr"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"too"
+],
+"de": [
+"auch",
+"zu"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"also"
+],
+"de": [
+"auch"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"only"
+],
+"de": [
+"nur"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"again"
+],
+"de": [
+"wieder",
+"nochmal"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"together"
+],
+"de": [
+"zusammen"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"alone"
+],
+"de": [
+"allein"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"everything"
+],
+"de": [
+"alles"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"nothing"
+],
+"de": [
+"nichts"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"something"
+],
+"de": [
+"etwas"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"everybody",
+"everyone"
+],
+"de": [
+"jeder",
+"alle"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"somebody",
+"someone"
+],
+"de": [
+"jemand"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"nobody"
+],
+"de": [
+"niemand"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"where"
+],
+"de": [
+"wo"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"when"
+],
+"de": [
+"wann",
+"wenn",
+"als"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"why"
+],
+"de": [
+"warum",
+"wieso"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"what"
+],
+"de": [
+"was"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"who"
+],
+"de": [
+"wer"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"how"
+],
+"de": [
+"wie"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"how much"
+],
+"de": [
+"wie viel"
+],
+"cat": "Kleine Wörter"
+},
+{
+"en": [
+"how many"
+],
+"de": [
+"wie viele"
+],
+"cat": "Kleine Wörter"
+}
+]

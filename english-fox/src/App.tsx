@@ -3,6 +3,8 @@ import { lessonById, lessons, solutionsFor } from './content'
 import { isUnlocked, streakAlive, today, useStore } from './store'
 import { useRoute, go } from './router'
 import { Learn } from './screens/Learn'
+import { Home } from './screens/Home'
+import { VocabHome, VocabRun } from './screens/Vocab'
 import { LessonRunner } from './screens/LessonRunner'
 import { Practice, Profile, Reference } from './screens/Other'
 import { Mascot } from './components/Mascot'
@@ -10,9 +12,11 @@ import { brand } from './config/brand'
 import { theme } from './config/theme'
 
 const tabs = [
-  { path: '/learn', icon: '🏁', label: 'Lernen' },
+  { path: '/home', icon: '🏠', label: 'Start' },
+  { path: '/learn', icon: '🏁', label: 'Grammatik' },
+  { path: '/vocab', icon: '🃏', label: 'Vokabeln' },
   { path: '/practice', icon: '🔧', label: 'Üben' },
-  { path: '/reference', icon: '📖', label: 'Nachschlagen' },
+  { path: '/reference', icon: '📖', label: 'Wissen' },
   { path: '/profile', icon: '🦊', label: 'Profil' },
 ]
 
@@ -30,16 +34,17 @@ export function App() {
     return <LessonRunner key={lesson.id + (route.query.get('again') ?? '')} lesson={lesson} sol={solutionsFor(lesson.id)} nextLessonId={lessons[i + 1]?.id} />
   }
   if (first === 'practice' && route.parts[1] === 'run') return <Practice run />
+  if (first === 'vocab' && route.parts[1] === 'run') return <VocabRun key={route.query.toString()} cat={route.query.get('cat') ?? undefined} />
 
   return (
     <div className="shell">
       <TopBar />
       <main className="content">
-        {first === 'practice' ? <Practice /> : first === 'reference' ? <Reference section={route.parts[1]} /> : first === 'profile' ? <Profile section={route.parts[1]} /> : <Learn anchor={route.anchor} />}
+        {first === 'learn' ? <Learn anchor={route.anchor} /> : first === 'vocab' ? <VocabHome /> : first === 'practice' ? <Practice /> : first === 'reference' ? <Reference section={route.parts[1]} /> : first === 'profile' ? <Profile section={route.parts[1]} /> : <Home />}
       </main>
       <nav className="tabs">
         {tabs.map((t) => (
-          <a key={t.path} href={`#${t.path}`} className={route.path.startsWith(t.path) || (t.path === '/learn' && !first) ? 'on' : ''}>
+          <a key={t.path} href={`#${t.path}`} className={route.path.startsWith(t.path) || (t.path === '/home' && !['learn', 'vocab', 'practice', 'reference', 'profile'].includes(first)) ? 'on' : ''}>
             <span aria-hidden>{t.icon}</span>
             <span>{t.label}</span>
           </a>
