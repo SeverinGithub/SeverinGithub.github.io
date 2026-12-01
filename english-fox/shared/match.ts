@@ -93,11 +93,14 @@ export function canonical(pattern: string): string {
   if (pattern.startsWith('re:')) return ''
   let s = pattern
   s = s.replace(/\{(\w+)\}/g, (_, n: string) => SLOT_SAMPLE[n] ?? '')
-  // (a|b)? optional group -> drop; (a|b) -> a
+  // (a|b)? optional group -> a (dropped if only spaces/commas); (a|b) -> a
   for (let k = 0; k < 10 && /\(/.test(s); k++) {
-    s = s.replace(/\(([^()]*)\)\?/g, '').replace(/\(([^()|]*)(\|[^()]*)?\)/g, '$1')
+    s = s
+      .replace(/\(([^()]*)\)\?/g, (_, inner: string) => { const first = inner.split('|')[0]; return /^[\s,]*$/.test(first) || first.trim().split(/\s+/).length > 2 ? ' ' : first })
+      .replace(/\(([^()|]*)(\|[^()]*)?\)/g, '$1')
   }
-  s = s.replace(/[^\s()]\?/g, '').replace(/,\?/g, ',').replace(/\s+/g, ' ').trim()
+  // "x?" optional char -> keep it, " ?" optional space -> space
+  s = s.replace(/ \?/g, ' ').replace(/([^\s])\?/g, '$1').replace(/\s+([,.!?])/g, '$1').replace(/\s+/g, ' ').trim()
   return s
 }
 

@@ -40,10 +40,10 @@
       { "id": "L07-E3-9", "text": "You {} too much money on sweets yesterday." }
     ]},
     { "id": "L07-E4", "type": "gap_fill", "title": "Fill in the correct forms of be:", "task": "Setze die richtige simple-past-Form von be ein: was (I, he, she, it) oder were (you, we, they) – bei Verneinung wasn't/weren't.", "items": [
-      { "id": "L07-E4-1", "text": "I {} very happy, when I saw my new car." },
+      { "id": "L07-E4-1", "text": "I {} very happy when I saw my new car." },
       { "id": "L07-E4-2", "text": "Peter and Cloe {} in front of the supermarket." },
-      { "id": "L07-E4-3", "text": "We {} really sad, when our dog died." },
-      { "id": "L07-E4-4", "text": "Kevin {} in the garage and his ssiblings {} in the garden." },
+      { "id": "L07-E4-3", "text": "We {} really sad when our dog died." },
+      { "id": "L07-E4-4", "text": "Kevin {} in the garage and his siblings {} in the garden." },
       { "id": "L07-E4-5", "text": "The student {} late for school." },
       { "id": "L07-E4-6", "text": "She {} (not) at home, because the girl {} in the cinema." },
       { "id": "L07-E4-7", "text": "My grandparents {} (not) in the museum." },

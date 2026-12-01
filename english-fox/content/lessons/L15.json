@@ -108,7 +108,7 @@
     },
     {
      "id": "L15-E3-5",
-     "text": "Linda {} (ran) away after she {} (see) the spider."
+     "text": "Linda {} (run) away after she {} (see) the spider."
     }
    ]
   },
@@ -135,7 +135,7 @@
     },
     {
      "id": "L15-E4-5",
-     "prompt": "I sent Mr Potter an e-mail. But he didn't aswer it. (which)"
+     "prompt": "I sent Mr Potter an e-mail. But he didn't answer it. (which)"
     }
    ]
   }

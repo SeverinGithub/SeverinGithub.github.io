@@ -168,9 +168,10 @@
  },
  "L13-E3-5.f0": {
   "a": [
-   "The mechanic has been repairing ((3|three) )?cars"
+   "The mechanic has been repairing cars",
+   "The mechanic has been repairing (3|three) cars"
   ],
-  "r": "Mit Mengenangabe klingt progressive ungewöhnlich – siehe REVIEW_NEEDED."
+  "r": "Mit Mengenangabe (3 cars) passt eher das present perfect – im progressive lässt man die Zahl meist weg."
  },
  "L13-E3-6.f0": {
   "a": [
