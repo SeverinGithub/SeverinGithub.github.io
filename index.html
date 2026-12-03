@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WHOOP Lite Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sleek product launch page, few words, lots of air
+   IDEA: an app-store style scroll page for one device, before the buy screen
+   PICTURE: the band itself, glowing in the colour you pick; each feature shows a small live app card
+   COLOUR and TYPE: near-black ground, signal green accent, band colour as a second light; Space Grotesk huge + Inter
+   LAYOUT: full-width bands, giant feature names, a compact stat card under each */
+:root{color-scheme:dark;--bg:#07090b;--ink:#f2f5f3;--mute:#9aa5a0;--line:#1e2724;--card:#10161a;--g:#17c27e;--band:#17c27e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,20px)}
+.disp{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:.95;text-wrap:balance}
+
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(7,9,11,.7);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.on{border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;flex-wrap:wrap}
+.logo{font-family:"Space Grotesk";font-weight:700;font-size:19px;letter-spacing:.14em}
+.logo b{color:var(--band);transition:color .5s}
+.links{display:flex;gap:22px;font-size:14px;color:var(--mute);align-items:center}
+.links a{text-decoration:none;padding:10px 0}.links a:hover{color:var(--ink)}
+.tag{border:1px solid #2a3330;border-radius:99px;padding:5px 12px;font-size:12px}
+
+.hero{min-height:calc(100vh - 64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:40px;padding-block:40px 80px}
+.hero h1{font-size:clamp(56px,9vw,128px)}
+.hero h1 span{color:var(--band);transition:color .5s}
+.hero p{font-size:19px;color:var(--mute);max-width:420px;margin-top:28px}
+.pick{margin-top:36px;display:flex;flex-direction:column;gap:12px}
+.pick small{font-size:13px;color:var(--mute)}.pick small b{color:var(--ink);font-weight:600}
+.dots{display:flex;gap:12px}
+.dots button{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);cursor:pointer;padding:0;transition:transform .2s,box-shadow .2s}
+.dots button:hover{transform:scale(1.08)}
+.dots button[aria-pressed=true]{box-shadow:0 0 0 2px var(--c)}
+.dots button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.stage{position:relative;display:grid;place-items:center;min-height:520px}
+.glow{position:absolute;width:min(460px,90%);aspect-ratio:1;border-radius:50%;background:var(--band);opacity:.22;filter:blur(90px);transition:background .5s}
+.stage svg{position:relative;width:min(380px,80%);height:auto;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(-2deg)}}
+.chip{position:absolute;background:rgba(18,24,26,.8);border:1px solid #232c29;border-radius:18px;padding:14px 18px;backdrop-filter:blur(10px);display:flex;align-items:center;gap:12px;font-size:14px}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--g);box-shadow:0 0 12px var(--g)}
+.c1{right:2%;top:16%}.c2{left:0;bottom:18%}
+
+.feat{padding-block:clamp(90px,14vw,180px) 0}
+.feat h2{font-size:clamp(64px,13vw,190px);background:linear-gradient(180deg,var(--ink) 30%,#56625d);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.feat .sub{font-size:clamp(18px,2vw,22px);color:var(--mute);margin-top:18px;max-width:520px}
+.card{margin-top:44px;max-width:520px;background:linear-gradient(160deg,#131a1d,#0c1012);border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.card.r{margin-left:auto}
+.feat.r{text-align:right}.feat.r .sub{margin-left:auto}
+.feat.r .card{text-align:left}
+.ch{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);margin-bottom:20px}
+.ch b{color:var(--ink);font-weight:600;font-size:15px}
+.pill{border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600;background:rgba(23,194,126,.14);color:var(--g)}
+.pill.y{background:rgba(255,201,60,.14);color:#ffc93c}.pill.r{background:rgba(255,107,91,.14);color:#ff7a6b}
+
+.ex{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.ring circle{fill:none;stroke-width:11}
+.ring .t{stroke:#1f2825}.ring .v{stroke:var(--g);stroke-linecap:round;stroke-dasharray:0 314;transition:stroke-dasharray 1.6s cubic-bezier(.2,.8,.2,1)}
+.in .ring .v{stroke-dasharray:96 314}
+.week{display:flex;align-items:flex-end;gap:8px;height:110px}
+.week div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:11px;color:var(--mute)}
+.week span{width:100%;border-radius:6px;background:#2a3532;height:0;transition:height 1.2s cubic-bezier(.2,.8,.2,1)}
+.week .hi span{background:var(--g)}
+.rows{display:flex;flex-direction:column;gap:12px}
+.row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:14px;align-items:center}
+.av{width:36px;height:36px;border-radius:50%;background:#1b2326;display:grid;place-items:center;font-size:12px;font-weight:600}
+.bar{height:10px;border-radius:99px;background:#1b2326;overflow:hidden}
+.bar span{display:block;height:100%;width:0;border-radius:99px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.me{background:rgba(23,194,126,.08);border-radius:16px;padding:8px;margin:-8px}
+.bands{display:flex;gap:14px;justify-content:space-between}
+.bands svg{width:100%;max-width:70px;height:auto}
+
+.plans{padding-block:clamp(110px,14vw,180px) 0}
+.plans h2,.try h2{font-size:clamp(44px,7vw,96px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+.plan{border:1px solid var(--line);border-radius:28px;padding:30px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;transition:transform .3s,border-color .3s}
+.plan:hover{transform:translateY(-6px);border-color:#33413c}
+.plan h3{font-family:"Space Grotesk";font-size:30px;letter-spacing:-.02em}
+.plan p{color:var(--mute)}
+.plan.top{background:var(--g);color:#06110c;border-color:var(--g);box-shadow:0 30px 80px rgba(23,194,126,.25)}
+.plan.top p{color:#0b3322}
+.price{font-family:"Space Grotesk";font-size:clamp(40px,4.5vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1;margin-top:18px;white-space:nowrap}
+.price small{font-size:17px;font-weight:500;letter-spacing:0;color:var(--mute)}
+.plan.top .price small{color:#0b3322}
+.was{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--mute)}
+.was s{white-space:nowrap}
+.save{border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700;background:rgba(23,194,126,.14);color:var(--g);white-space:nowrap}
+.plan.top .was{color:#0b3322}.plan.top .save{background:#06110c;color:var(--g)}
+.foot{font-size:13px;color:#6f7b76;margin-top:20px}
+.ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#161e21}
+.plan.top .ico{background:rgba(0,0,0,.12)}
+.ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.try{padding-block:clamp(110px,14vw,180px) 100px}
+.places{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+.places span{border:1px solid #2a3330;border-radius:99px;padding:16px 26px;font-size:18px;font-weight:500}
+.cta{display:inline-block;margin-top:44px;background:var(--ink);color:#07090b;text-decoration:none;font-weight:600;font-size:17px;border-radius:99px;padding:18px 36px;transition:transform .2s}
+.cta:hover{transform:scale(1.04)}
+footer{border-top:1px solid var(--line);padding-block:28px;font-size:13px;color:#6f7b76}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:24px}
+  .stage{min-height:420px;order:-1}
+  .grid3{grid-template-columns:minmax(0,1fr)}
+  .feat.r{text-align:left}.feat.r .sub,.card.r{margin-left:0}
+  .links a{display:none}
+}
+@media(max-width:480px){.ex{grid-template-columns:minmax(0,1fr)}.ring{margin:0 auto}.chip{font-size:13px;padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <div class="logo">WHOOP <b>LITE</b></div>
+  <div class="links"><a href="#exam">Features</a><a href="#plans">Plans</a><a href="#try">Try it</a><span class="tag">Concept</span></div>
+</div></nav>
+
+<header class="wrap hero">
+  <div class="rv">
+    <h1 class="disp">Smaller.<br>Brighter.<br><span>Yours.</span></h1>
+    <p>Everything WHOOP knows about your body. Lighter on your wrist and on your wallet.</p>
+    <div class="pick">
+      <small>Colour: <b id="cname">Signal Green</b></small>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+  <div class="stage rv">
+    <div class="glow"></div>
+    <svg viewBox="0 0 300 460" role="img" aria-label="WHOOP Lite band in the selected colour">
+      <defs>
+        <pattern id="knit" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#000" stroke-width="1.4" opacity=".35"/></pattern>
+        <linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+      </defs>
+      <rect id="strap" x="95" y="6" width="110" height="448" rx="55" fill="#17c27e"/>
+      <rect x="95" y="6" width="110" height="448" rx="55" fill="url(#knit)"/>
+      <rect x="95" y="6" width="110" height="448" rx="55" fill="url(#shine)"/>
+      <rect x="66" y="150" width="168" height="160" rx="40" fill="#121619" stroke="#2c3438" stroke-width="2"/>
+      <rect x="80" y="164" width="140" height="132" rx="30" fill="#0a0d0f"/>
+      <text x="150" y="238" text-anchor="middle" fill="#3b4549" font-family="Space Grotesk" font-weight="700" font-size="22" letter-spacing="6">LITE</text>
+    </svg>
+    <div class="chip c1"><i></i>Recovered</div>
+    <div class="chip c2"><i style="background:#7c5cff;box-shadow:0 0 12px #7c5cff"></i>Slept well</div>
+  </div>
+</header>
+
+<section class="wrap feat" id="exam">
+  <h2 class="disp rv">Exam Mode</h2>
+  <p class="sub rv">Calm before the big day. Stress and sleep tips through exam season.</p>
+  <div class="card rv">
+    <div class="ch"><b>Exam week</b><span class="pill">Stress low</span></div>
+    <div class="ex">
+      <svg class="ring" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Stress ring, low">
+        <circle class="t" cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" transform="rotate(-90 60 60)"/>
+        <text x="60" y="66" text-anchor="middle" fill="#9aa5a0" font-family="Inter" font-size="14">Stress</text>
+      </svg>
+      <div class="week" id="week" aria-label="Sleep this week"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap feat r" id="team">
+  <h2 class="disp rv">Team Mode</h2>
+  <p class="sub rv">Coaches see who is recovered and who needs a rest day.</p>
+  <div class="card r rv">
+    <div class="ch"><b>Squad today</b><span>Recovery</span></div>
+    <div class="rows" id="squad"></div>
+  </div>
+</section>
+
+<section class="wrap feat" id="challenge">
+  <h2 class="disp rv">Friends Challenge</h2>
+  <p class="sub rv">Invite friends, compare your sleep, win a free month.</p>
+  <div class="card rv">
+    <div class="ch"><b>Best sleeper</b><span>This month</span></div>
+    <div class="rows" id="board"></div>
+  </div>
+</section>
+
+<section class="wrap feat r" id="design">
+  <h2 class="disp rv">Lite Design</h2>
+  <p class="sub rv">Smaller, softer, in colours you actually want to wear.</p>
+  <div class="card r rv">
+    <div class="ch"><b>Pick your vibe</b><span>Five colours</span></div>
+    <div class="bands" id="bands"></div>
+  </div>
+</section>
+
+<section class="wrap plans" id="plans">
+  <h2 class="disp rv">Fair plans.<br><span style="color:#56625d">Device included.</span></h2>
+  <div class="grid3">
+    <div class="plan rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></div><div><h3>Start</h3><p>Pay monthly. Cancel anytime.</p><div class="price">€12<small> / month</small></div><div class="was"><s>€16.58 / month</s><span class="save">28% cheaper</span></div></div></div>
+    <div class="plan top rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></div><div><h3>Student</h3><p>Our cheapest plan, made for student budgets.</p><div class="price">€129<small> / year</small></div><div class="was"><s>€199 / year</s><span class="save">35% cheaper</span></div></div></div>
+    <div class="plan rv"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5.5"/></svg></div><div><h3>Family &amp; Team</h3><p>Join together, everyone saves.</p><div class="price">–20%<small> each</small></div><div class="was"><span>on every plan</span><span class="save">20% cheaper</span></div></div></div>
+  </div>
+  <p class="foot rv">Compared with WHOOP One today: €199 per year, about €16.58 per month. Device always included.</p>
+</section>
+
+<section class="wrap try" id="try">
+  <h2 class="disp rv">Try it where<br><span style="color:#56625d">you train.</span></h2>
+  <div class="places rv"><span>Gyms</span><span>Sports stores</span><span>Campus pop-ups</span></div>
+  <a class="cta rv" href="#plans">See plans</a>
+</section>
+
+<footer><div class="wrap">
+  <div>Student concept · IBS presentation · Tobi, Lars, Severin, Julian</div>
+  <div>Not an official WHOOP product.</div>
+</div></footer>
+
+<script>
+{
+const colours=[["Signal Green","#17c27e"],["Electric Violet","#7c5cff"],["Coral","#ff6b5b"],["Ice Blue","#4fc3f7"],["Sun","#ffc93c"]];
+const dots=document.getElementById("dots"),cname=document.getElementById("cname"),strap=document.getElementById("strap");
+dots.innerHTML=colours.map(([n,c],i)=>`<button style="background:${c};--c:${c}" aria-label="${n}" aria-pressed="${i===0}" data-i="${i}"></button>`).join("");
+const setC=i=>{const [n,c]=colours[i];document.documentElement.style.setProperty("--band",c);strap.setAttribute("fill",c);cname.textContent=n;dots.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i))};
+dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setC(+b.dataset.i)});
+
+const week=[["M",.62],["T",.55],["W",.8,1],["T",.74],["F",.9,1],["S",.68],["S",.85,1]];
+document.getElementById("week").innerHTML=week.map(([d,v,h])=>`<div class="${h?"hi":""}"><span data-h="${v*100}%"></span>${d}</div>`).join("");
+
+const squad=[["MK",.88,"Ready",""],["JS",.72,"Ready",""],["LB",.42,"Easy","y"],["AE",.2,"Rest","r"]];
+const col={"":"#17c27e",y:"#ffc93c",r:"#ff6b5b"};
+document.getElementById("squad").innerHTML=squad.map(([n,v,s,k])=>`<div class="row"><div class="av">${n}</div><div class="bar"><span data-w="${v*100}%" style="background:${col[k]}"></span></div><span class="pill ${k}">${s}</span></div>`).join("");
+
+const board=[["Lena",.95,0],["You",.84,1],["Max",.7,0],["Sara",.58,0]];
+document.getElementById("board").innerHTML=board.map(([n,v,me],i)=>`<div class="row ${me?"me":""}"><div class="av" style="${i===0?"background:#17c27e;color:#06110c":""}">${n[0]}</div><div class="bar"><span data-w="${v*100}%" style="background:${me?"#17c27e":"#56625d"}"></span></div><span style="font-size:14px;${me?"color:#17c27e;font-weight:600":"color:#9aa5a0"}">${n}</span></div>`).join("");
+
+document.getElementById("bands").innerHTML=colours.map(([n,c])=>`<svg viewBox="0 0 60 150" role="img" aria-label="${n} band"><rect x="16" y="2" width="28" height="146" rx="14" fill="${c}"/><rect x="8" y="52" width="44" height="46" rx="13" fill="#121619" stroke="#2c3438"/></svg>`).join("");
+
+const fill=el=>{el.querySelectorAll("[data-w]").forEach(s=>s.style.width=s.dataset.w);el.querySelectorAll("[data-h]").forEach(s=>s.style.height=s.dataset.h)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");fill(e.target);io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+const nav=document.getElementById("nav");
+addEventListener("scroll",()=>nav.classList.toggle("on",scrollY>10),{passive:true});
+}
+</script>
+</body>
+</html>
